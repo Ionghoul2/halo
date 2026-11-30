@@ -92,3 +92,5 @@ Read this first when picking the project back up. Newest entries at the top.
 - Site: RGB + Mapping kit checkout turned off in shopify-bridge.json (Static was already off). Add-ons stay buyable. QA passes.
 - Shopify: "sold out" change for unfulfillable variants is approved by the owner but NOT applied yet — the connector is logged out after switch-shop; needs owner sign-in.
 - DSers MCP still returns PLAN_RESTRICTION (account behind the connector is below Advanced).
+- 2026-11-30: APPLIED in Car Glow (whipef-3h): 30 variants set to "sold out" (inventory tracked, policy DENY, 0 stock): RGB kit (6), Mapping kit (6), Graphic Pro (3), Graphic Elite (2), Aura Holiday Hood/Full Car/Dense, Aura Accent/Coupe/Ultimate (6), Aura Classic Small, Aura RGBIC Underglow, Aura Underglow AURA-UG-4. Products stay ACTIVE and published; prices, media and pages unchanged. Still buyable: Car Glow App Underglow, Animated Eyes, Fiber Dash Kit, Interior Kit. 0 orders. To re-enable a variant: set inventoryPolicy CONTINUE (or add stock).
+- AuraCarLights (cdee2r-yy) NOT yet changed: needs switch-shop + owner sign-in.
