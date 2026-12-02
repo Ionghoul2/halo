@@ -147,6 +147,13 @@ export function kitContents(v) {
         [`${tape} rolls of painter's tape (50 m)`, 'Holds the strings to the paint.'],
         ['5-piece trim tool kit', 'No-scratch plastic pry tools for tucking wires.'],
       ]
+    : v.technology === 'rgb'
+    ? [
+        [`${n} × 100 m color-changing pixel strings`, `${num(n * 1000)} pixels total, 1,000 per string, 10 cm spacing, 12V.`],
+        [`${n} ESP32 WLED app controllers`, 'One per string. Phone app control, built-in mic for music sync.'],
+        ['Fused 10AWG battery harness', 'SAE plug to ring terminals with inline fuse, for a clean 12V hookup.'],
+        ['12V power pack or engine running', 'The strings draw real power. Run them with the engine on or from a 12V power pack.', false],
+      ]
     : [
         [`${n} × 1,000-pixel addressable strings`, `${num(n * 1000)} pixels total, 2 cm spacing, 12V.`],
         [`${v.controllerQty} ESP32 WLED app controllers`, 'Phone app control, built-in mic for music sync.'],

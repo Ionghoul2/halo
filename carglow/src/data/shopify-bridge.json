@@ -58,37 +58,37 @@
         "RGB-S-BASE": {
           "variantGid": "gid://shopify/ProductVariant/51269113544961",
           "variantNumericId": "51269113544961",
-          "plannedPriceUSD": 349,
+          "plannedPriceUSD": 479,
           "availableForSale": true
         },
         "RGB-S-UG": {
           "variantGid": "gid://shopify/ProductVariant/51269113577729",
           "variantNumericId": "51269113577729",
-          "plannedPriceUSD": 394,
+          "plannedPriceUSD": 524,
           "availableForSale": false
         },
         "RGB-M-BASE": {
           "variantGid": "gid://shopify/ProductVariant/51269113610497",
           "variantNumericId": "51269113610497",
-          "plannedPriceUSD": 519,
+          "plannedPriceUSD": 699,
           "availableForSale": true
         },
         "RGB-M-UG": {
           "variantGid": "gid://shopify/ProductVariant/51269113643265",
           "variantNumericId": "51269113643265",
-          "plannedPriceUSD": 564,
+          "plannedPriceUSD": 744,
           "availableForSale": false
         },
         "RGB-L-BASE": {
           "variantGid": "gid://shopify/ProductVariant/51269113676033",
           "variantNumericId": "51269113676033",
-          "plannedPriceUSD": 699,
+          "plannedPriceUSD": 949,
           "availableForSale": true
         },
         "RGB-L-UG": {
           "variantGid": "gid://shopify/ProductVariant/51269113708801",
           "variantNumericId": "51269113708801",
-          "plannedPriceUSD": 757,
+          "plannedPriceUSD": 1007,
           "availableForSale": false
         }
       }
