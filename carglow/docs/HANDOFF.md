@@ -101,3 +101,4 @@ Read this first when picking the project back up. Newest entries at the top.
 - pricing-model.json: earnings formula paused (targets null); fixedPrices hold the live prices so QA's pricing check passes. Underglow catalog prices = base + add-on (not sold).
 - Same build pushed to the live Car Glow theme #166559777025 on carglow.space.
 - Open: RGB/Mapping strings (2 cm pitch, 20 m each) cover only ~1/4 of a car; no 12V power in those kits.
+- 2026-12-02 (later): Owner approved ~40% gross prices. RGB $349/$519/$699, Mapping $699/$1,049/$1,399 set in whipef-3h, catalog, bridge, pricing-model fixedPrices, live theme and Vercel. Static unchanged.
