@@ -36,11 +36,13 @@ export function buyableAddons() {
     .map((a) => ({ ...a, options: Object.entries(a.variants).map(([sku, v]) => ({ sku, ...v, url: cartLink(v) })).filter((o) => o.url) }))
     .filter((a) => a.options.length);
 }
+// Price text for a kit: the live price, or 'Sold out' when the variant can't be bought.
+export const priceLabel = (v) => (v.underglow && !checkoutUrl(v.sku) ? 'Sold out' : money(v.ownerTargetPrice));
 export const pageUrl = (page) => `${BASE}${page}/index.html`;
 export const variantFor = (tech, size, ug) =>
   catalog.variants.find((v) => v.technology === tech && v.size === size && v.underglow === ug);
 export const priceRange = (tech) => {
-  const p = catalog.variants.filter((v) => v.technology === tech).map((v) => v.ownerTargetPrice);
+  const p = catalog.variants.filter((v) => v.technology === tech && !v.underglow).map((v) => v.ownerTargetPrice);
   return [Math.min(...p), Math.max(...p)];
 };
 export const ledRange = (tech) => {
@@ -134,23 +136,22 @@ async function fetchModels(make, year) {
   return [...new Set(data.Results.map((r) => r.Model_Name))].sort();
 }
 
-/* ---------- kit contents (planned, not confirmed) ---------- */
+/* ---------- kit contents (what ships, per DSers supplier mapping) ---------- */
 export function kitContents(v) {
-  const leds = `${num(v.plannedLEDCount)} ${v.technology === 'mapping' ? 'addressable pixels' : 'LEDs'}`;
-  const controller = {
-    static: 'Power switch or fixed-mode controller',
-    rgb: 'RGB controller with remote or app',
-    mapping: 'Multi-output pixel controllers',
-  }[v.technology];
-  const items = [
-    [leds, 'Planning estimate. Strand count and spacing set by supplier.'],
-    [controller, 'Model and quantity pending.'],
-    ['Fused automotive power system', 'Sized to the real load. No cigarette-lighter shortcuts.'],
-    ['Panel-matched mounting kit', 'Clips, tape and protective film. Counts pending.'],
-    ['Connectors and extension leads', 'Weather-resistant. Lengths pending.'],
-    ['Cable management and prep wipes', 'Ties, guides, surface prep.'],
-    ['Printed guide + install video QR', 'Setup, troubleshooting, removal and storage.'],
-  ];
+  const n = v.strands;
+  const tape = { S: 2, M: 2, L: 3 }[v.size];
+  const items = v.technology === 'static'
+    ? [
+        [`${n} × 100 m multicolor light strings`, `${num(n * 1000)} lights total, 1,000 per string, US plug.`],
+        ['300W car power inverter', 'Plugs into your 12V socket and powers the strings.'],
+        [`${tape} rolls of painter's tape (50 m)`, 'Holds the strings to the paint.'],
+        ['5-piece trim tool kit', 'No-scratch plastic pry tools for tucking wires.'],
+      ]
+    : [
+        [`${n} × 1,000-pixel addressable strings`, `${num(n * 1000)} pixels total, 2 cm spacing, 12V.`],
+        [`${v.controllerQty} ESP32 WLED app controllers`, 'Phone app control, built-in mic for music sync.'],
+        ['12V power supply', 'Not in the kit. Needs a 12V supply sized to the strings.', false],
+      ];
   if (v.underglow) items.push([catalog.underglow[v.size].name + ' underglow', 'Own controller unless sync is tested.']);
   return items;
 }
@@ -243,7 +244,7 @@ export function renderChrome(active = '', { buybar = false } = {}) {
     const v = variantFor(s.tech, s.size, s.ug);
     document.querySelector('[data-buybar-label]').textContent =
       `${catalog.products[s.tech].name} · ${catalog.sizes[s.size].name}${s.ug ? ' + underglow' : ''}`;
-    document.querySelector('[data-buybar-price]').textContent = money(v.ownerTargetPrice);
+    document.querySelector('[data-buybar-price]').textContent = priceLabel(v);
     bar.dataset.touched = s.touched ? '1' : '0';
   });
   ScrollTrigger.create({ start: 280, onEnter: () => { bar.hidden = false; }, onLeaveBack: () => { bar.hidden = true; } });
@@ -570,15 +571,15 @@ export function mountBuilder(root, { lockTech = null } = {}) {
       <p class="summary-vehicle" data-sum-vehicle></p>
       <h3 class="summary-title" data-sum-title></h3>
       <dl class="spec">
-        <div><dt>Planned LEDs</dt><dd data-sum-leds></dd></div>
+        <div><dt>Lights</dt><dd data-sum-leds></dd></div>
         <div><dt>Grid</dt><dd data-sum-grid></dd></div>
         <div><dt>SKU</dt><dd data-sum-sku></dd></div>
         <div><dt>Status</dt><dd data-sum-status></dd></div>
       </dl>
-      <p class="summary-price"><span data-sum-price></span><small>planned price</small></p>
+      <p class="summary-price"><span data-sum-price></span><small>kit price</small></p>
       <div class="fit-warn" data-sum-fit hidden></div>
       <details class="contents">
-        <summary>What's planned in the kit</summary>
+        <summary>What's in the kit</summary>
         <ul data-sum-contents></ul>
       </details>
       <a class="btn btn-glow summary-buy" data-sum-buy target="_blank" rel="noopener" hidden></a>
@@ -658,7 +659,7 @@ export function mountBuilder(root, { lockTech = null } = {}) {
     });
     $$('[data-ug]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.ug === '1') === s.ug)));
     $$('[data-body]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.body === s.body)));
-    $('[data-ug-sub]').textContent = `+${money(catalog.underglow[s.size].upcharge)} · ${catalog.underglow[s.size].name.replace(' RGBIC', '')}`;
+    $('[data-ug-sub]').textContent = priceLabel(variantFor(s.tech, s.size, true)) === 'Sold out' ? 'Sold out for now' : `+${money(catalog.underglow[s.size].upcharge)} · ${catalog.underglow[s.size].name.replace(' RGBIC', '')}`;
 
     const vehicle = [s.year, s.make, s.model].filter(Boolean).join(' ');
     const recEl = $('[data-rec]');
@@ -674,14 +675,15 @@ export function mountBuilder(root, { lockTech = null } = {}) {
 
     $('[data-sum-vehicle]').textContent = vehicle || 'No vehicle entered';
     $('[data-sum-title]').textContent = `${catalog.products[s.tech].name} · ${catalog.sizes[s.size].name}${s.ug ? ' + RGBIC underglow' : ''}`;
-    $('[data-sum-leds]').textContent = `~${num(v.plannedLEDCount)}`;
+    $('[data-sum-leds]').textContent = `${num(v.plannedLEDCount)}`;
     $('[data-sum-grid]').textContent = `${v.plannedPitchIn} in`;
     $('[data-sum-sku]').textContent = v.sku;
     $('[data-sum-status]').textContent = statusLabel(v.status);
     const priceEl = $('[data-sum-price]');
-    if (reduceMotion || shown.v === null) { shown.v = v.ownerTargetPrice; priceEl.textContent = money(shown.v); }
+    if (priceLabel(v) === 'Sold out') { shown.v = null; priceEl.textContent = 'Sold out'; }
+    else if (reduceMotion || shown.v === null) { shown.v = v.ownerTargetPrice; priceEl.textContent = money(shown.v); }
     else gsap.to(shown, { v: v.ownerTargetPrice, duration: 0.5, ease: 'power2.out', overwrite: true, onUpdate: () => { priceEl.textContent = money(Math.round(shown.v)); } });
-    $('[data-sum-contents]').innerHTML = kitContents(v).map(([a, b]) => `<li><strong>${a}</strong><span>${b}</span><em>Included</em></li>`).join('');
+    $('[data-sum-contents]').innerHTML = kitContents(v).map(([a, b, inc = true]) => `<li><strong>${a}</strong><span>${b}</span><em>${inc ? 'Included' : 'Not included'}</em></li>`).join('');
     const custom = rec?.size === 'CUSTOM';
     const fit = $('[data-sum-fit]');
     fit.hidden = !custom;

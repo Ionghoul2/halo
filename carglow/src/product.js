@@ -1,5 +1,5 @@
 import {
-  BASE, SIZES, catalog, money, num, state, setState, subscribe, variantFor, priceRange, ledRange, statusLabel,
+  BASE, SIZES, catalog, money, num, state, setState, subscribe, variantFor, priceRange, ledRange, statusLabel, priceLabel,
   video, renderChrome, initMotion, initReveals, mountBuilder,
 } from './shared.js';
 
@@ -29,13 +29,13 @@ const install = `
 
 function sizeTable(tech) {
   return `<div class="table-scroll"><table class="price-table">
-    <caption class="sr-only">Sizes and planned prices</caption>
-    <thead><tr><th scope="col">Size</th><th scope="col">Length</th><th scope="col">Typical vehicles</th><th scope="col">Planned LEDs</th><th scope="col">Kit</th><th scope="col">+ Underglow</th></tr></thead>
+    <caption class="sr-only">Sizes and prices</caption>
+    <thead><tr><th scope="col">Size</th><th scope="col">Length</th><th scope="col">Typical vehicles</th><th scope="col">Lights</th><th scope="col">Kit</th><th scope="col">+ Underglow</th></tr></thead>
     <tbody>${SIZES.map((s) => {
       const z = catalog.sizes[s];
       return `<tr><th scope="row">${z.name}</th><td>${z.lengthFt} ft</td><td>${z.examples}</td>
-        <td>~${num(variantFor(tech, s, false).plannedLEDCount)}</td>
-        <td>${money(variantFor(tech, s, false).ownerTargetPrice)}</td><td>${money(variantFor(tech, s, true).ownerTargetPrice)}</td></tr>`;
+        <td>${num(variantFor(tech, s, false).plannedLEDCount)}</td>
+        <td>${money(variantFor(tech, s, false).ownerTargetPrice)}</td><td>${priceLabel(variantFor(tech, s, true))}</td></tr>`;
     }).join('')}
     <tr><th scope="row">Custom</th><td>over 20 ft</td><td>${catalog.sizes.CUSTOM.examples}</td><td colspan="3">Fitment check required</td></tr>
     </tbody></table></div>`;
@@ -91,7 +91,7 @@ if (key === 'underglow') {
     const v = variantFor(s.tech, s.size, s.ug);
     btn.textContent = s.ug ? 'Remove from my build' : 'Add to my build';
     main.querySelector('[data-ug-now]').textContent =
-      `Your build: ${catalog.products[s.tech].name} · ${catalog.sizes[s.size].name}${s.ug ? ' + underglow' : ''}, ${money(v.ownerTargetPrice)} planned.`;
+      `Your build: ${catalog.products[s.tech].name} · ${catalog.sizes[s.size].name}${s.ug ? ' + underglow' : ''}, ${priceLabel(v)}.`;
   });
   
 } else {
@@ -108,7 +108,7 @@ if (key === 'underglow') {
         <span class="status s-${p.status}">${statusLabel(p.status)}</span>
         <p class="tagline glow-text">${p.tagline}</p>
         <p class="lede">${p.summary}</p>
-        <p class="p-price">Planned <strong>${money(lo)} – ${money(hi)}</strong> · ~${num(l1)}–${num(l2)} ${key === 'mapping' ? 'pixels' : 'LEDs'}</p>
+        <p class="p-price"><strong>${money(lo)} – ${money(hi)}</strong> · ${num(l1)}–${num(l2)} ${key === 'mapping' ? 'pixels' : 'LEDs'}</p>
         ${p.status === 'concept' ? '<p class="notice">Animation options depend on the included controller and app. Contact us before ordering a custom design.</p>' : ''}
         <div class="cta-row"><a class="btn btn-glow" href="#configure">Configure</a><a class="btn btn-ghost" href="${BASE}index.html#collection">Compare all three</a></div>
       </div>

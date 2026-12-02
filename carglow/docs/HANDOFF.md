@@ -94,3 +94,10 @@ Read this first when picking the project back up. Newest entries at the top.
 - DSers MCP still returns PLAN_RESTRICTION (account behind the connector is below Advanced).
 - 2026-11-30: APPLIED in Car Glow (whipef-3h): 30 variants set to "sold out" (inventory tracked, policy DENY, 0 stock): RGB kit (6), Mapping kit (6), Graphic Pro (3), Graphic Elite (2), Aura Holiday Hood/Full Car/Dense, Aura Accent/Coupe/Ultimate (6), Aura Classic Small, Aura RGBIC Underglow, Aura Underglow AURA-UG-4. Products stay ACTIVE and published; prices, media and pages unchanged. Still buyable: Car Glow App Underglow, Animated Eyes, Fiber Dash Kit, Interior Kit. 0 orders. To re-enable a variant: set inventoryPolicy CONTINUE (or add stock).
 - AuraCarLights (cdee2r-yy) NOT yet changed: needs switch-shop + owner sign-in.
+
+## 2026-12-02 — Site matches the live store again (owner decision)
+- The live whipef-3h store had changed after 11-30: RGB $269/$389/$519, Mapping $549/$799/$1,049 and Static $259/$349/$449 (plus new Static "Lights only" $179/$249/$319) are ACTIVE and buyable. Underglow kit variants are sold out.
+- Owner chose "match live store": kit checkout is ON again in shopify-bridge.json (underglow kits off), catalog prices synced, light counts = what ships per DSers (Static/RGB 2,000/3,000/4,000; Mapping 4,000/6,000/8,000), "What's in the kit" lists the real DSers parts (RGB/Mapping say 12V power not included).
+- pricing-model.json: earnings formula paused (targets null); fixedPrices hold the live prices so QA's pricing check passes. Underglow catalog prices = base + add-on (not sold).
+- Same build pushed to the live Car Glow theme #166559777025 on carglow.space.
+- Open: RGB/Mapping strings (2 cm pitch, 20 m each) cover only ~1/4 of a car; no 12V power in those kits.

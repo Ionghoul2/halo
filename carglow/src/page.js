@@ -1,5 +1,5 @@
 import {
-  TECHS, SIZES, catalog, money, state, setState, subscribe, variantFor, pageUrl, video, kitContents,
+  TECHS, SIZES, catalog, money, state, setState, subscribe, variantFor, pageUrl, video, kitContents, priceLabel,
   renderChrome, initMotion, initReveals, mountBuilder, buyableAddons,
 } from './shared.js';
 
@@ -73,7 +73,7 @@ if (page === 'build') {
 if (page === 'pricing') {
   document.title = 'Pricing · Car Glow';
   main.innerHTML = `
-  ${head('Pricing', 'Every kit, <span class="glow-text">one table.</span>', 'Planned prices. The top price is the kit; the one under it adds RGBIC underglow. Tap a price to start that build.')}
+  ${head('Pricing', 'Every kit, <span class="glow-text">one table.</span>', 'Live prices. The top price is the kit; the one under it adds RGBIC underglow. Tap a price to start that build.')}
   <section class="section page-first" data-tint="rgb"><div class="wrap">
     <div class="table-scroll" data-reveal><table class="price-table" data-price-table></table></div>
     <p class="fine table-note">Prices in US dollars. Standard shipping is $12, free on orders of $70 or more.</p>
@@ -81,12 +81,12 @@ if (page === 'pricing') {
   ${addonSection()}
   ${FAQ}`;
   const table = main.querySelector('[data-price-table]');
-  table.innerHTML = `<caption class="sr-only">Planned prices for all 18 kits</caption>
+  table.innerHTML = `<caption class="sr-only">Prices for all 18 kits</caption>
     <thead><tr><th scope="col">Lighting</th>${SIZES.map((s) => `<th scope="col">${catalog.sizes[s].name}<small>${catalog.sizes[s].lengthFt} ft</small></th>`).join('')}</tr></thead>
     <tbody>${TECHS.map((t) => `<tr><th scope="row">${catalog.products[t].name}</th>${SIZES.map((s) => `<td>${[false, true].map((ug) => {
       const v = variantFor(t, s, ug);
-      const label = `${catalog.products[t].name}, ${catalog.sizes[s].name}${ug ? ', with underglow' : ''}: ${money(v.ownerTargetPrice)}`;
-      return `<button type="button" class="price-cell${ug ? ' with-ug' : ''}" data-cell="${v.sku}" data-t="${t}" data-s="${s}" data-u="${ug ? 1 : 0}" aria-pressed="false" aria-label="${label}">${ug ? '<small>+ glow</small>' : ''}${money(v.ownerTargetPrice)}</button>`;
+      const label = `${catalog.products[t].name}, ${catalog.sizes[s].name}${ug ? ', with underglow' : ''}: ${priceLabel(v)}`;
+      return `<button type="button" class="price-cell${ug ? ' with-ug' : ''}" data-cell="${v.sku}" data-t="${t}" data-s="${s}" data-u="${ug ? 1 : 0}" aria-pressed="false" aria-label="${label}">${ug ? '<small>+ glow</small>' : ''}${priceLabel(v)}</button>`;
     }).join('')}</td>`).join('')}</tr>`).join('')}</tbody>`;
   table.addEventListener('click', (e) => {
     const b = e.target.closest('[data-cell]');
