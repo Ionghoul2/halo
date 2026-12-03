@@ -40,6 +40,7 @@ function addonSection() {
     </header>
     <ul class="addon-grid">${addons.map((a) => `
       <li class="addon-card" data-reveal>
+        ${/Eyes/i.test(a.title) ? video('car-eyes-broll', 'addon-video') : ''}
         <h3 class="h3">${a.title}</h3>
         <p>${a.blurb}</p>
         <ul class="addon-options">${a.options.map((o) => `

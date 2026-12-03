@@ -78,6 +78,7 @@ export const MEDIA = {
   'aventador-underglow': { dir: 'underglow', alt: 'Lamborghinis with gradient body lights and rainbow underglow' },
   'classic-string-lambos': { dir: 'static', alt: 'Lamborghinis wrapped in classic multicolor string lights' },
   'clip-mount-bmw': { dir: 'installation', alt: 'Hands mounting a light strand with a suction clip, then a lit BMW' },
+  'car-eyes-broll': { dir: 'eyes', alt: 'App-controlled LED eyes on cars and trucks: color changes, eye styles and night driving' },
   'string-install-huracan': { dir: 'installation', alt: 'Hands taping mini string lights onto a carbon-fiber supercar' },
 };
 export const video = (id, cls = '') => {
