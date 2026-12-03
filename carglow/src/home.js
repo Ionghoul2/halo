@@ -13,8 +13,6 @@ document.querySelectorAll('[data-video]').forEach((el) => {
 const LOOKS = [
   { media: 'look-static', name: 'Static' },
   { media: 'look-rgb', name: 'RGB' },
-  { media: 'look-mapping', name: 'Mapping' },
-  { media: 'look-underglow', name: 'Underglow' },
 ];
 const LOOK_SECONDS = 6;
 const looksEl = document.querySelector('[data-looks]');
