@@ -255,6 +255,21 @@
         }
       },
       "status": "ACTIVE"
+    },
+    "powerAdapter": {
+      "title": "Car Glow Power Station Adapter",
+      "blurb": "Run a color-changing or mapping kit from your own power station. 12V 30A (360W) supply plus fused 10AWG SAE lead. Power station not included.",
+      "productGid": "gid://shopify/Product/9828910498049",
+      "variants": {
+        "CG-PSA-30A": {
+          "label": "12V 30A adapter",
+          "priceUSD": 55,
+          "variantNumericId": "51466685415681",
+          "availableForSale": true,
+          "variantGid": "gid://shopify/ProductVariant/51466685415681"
+        }
+      },
+      "status": "ACTIVE"
     }
   }
 }
