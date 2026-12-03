@@ -15,8 +15,8 @@ export const money = (n) =>
   n == null ? 'Not set' : new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
 export const num = (n) => new Intl.NumberFormat('en-US').format(n);
 
-// Graphic Mapping and underglow are paused on the site (2026-12-02): not shown, not sold.
-export const TECHS = ['static', 'rgb'];
+// Underglow is paused on the site (2026-12-02). Graphic Mapping is the hero product and stays on.
+export const TECHS = ['static', 'rgb', 'mapping'];
 export const SHOW_UNDERGLOW = false;
 export const ORDER_BY = "Order by Dec 8 for the best chance of delivery before Christmas. Delivery takes 7 to 15 business days, so we can't guarantee a date.";
 export const SIZES = ['S', 'M', 'L'];
@@ -217,7 +217,7 @@ export function renderChrome(active = '', { buybar = false } = {}) {
   const cur = (k) => (active === k ? 'aria-current="page"' : '');
   const pages = [['collection', 'Collection', `${BASE}index.html#collection`], ['build', 'Build', pageUrl('build')],
     ['pricing', 'Pricing', pageUrl('pricing')], ['install', 'Install', pageUrl('install')]];
-  const products = [['static', 'Static Classic'], ['rgb', 'Color-Changing RGB']];
+  const products = [['static', 'Static Classic'], ['rgb', 'Color-Changing RGB'], ['mapping', 'Graphic Mapping']];
   document.body.insertAdjacentHTML('afterbegin', `
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav">

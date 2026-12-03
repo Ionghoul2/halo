@@ -11,6 +11,7 @@ document.querySelectorAll('[data-video]').forEach((el) => {
 
 /* ---------- hero: one short film per look ---------- */
 const LOOKS = [
+  { media: 'look-mapping', name: 'Mapping' },
   { media: 'look-static', name: 'Static' },
   { media: 'look-rgb', name: 'RGB' },
 ];
@@ -30,6 +31,7 @@ const tabEls = [...tabsEl.children];
 
 /* ---------- collection: spaced 3D cards that turn as the page scrolls ---------- */
 const KITS = [
+  { key: 'mapping', media: 'film-mapping' },
   { key: 'static', media: 'film-static' },
   { key: 'rgb', media: 'film-rgb' },
 ].map((k) => {

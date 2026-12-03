@@ -5,7 +5,7 @@ import {
 
 const key = document.documentElement.dataset.product;
 const main = document.querySelector('#main');
-if (key === 'mapping' || key === 'underglow') location.replace('/'); // paused on the site
+if (key === 'underglow') location.replace('/'); // paused on the site
 renderChrome(key, { buybar: key !== 'underglow' });
 
 const GALLERY = {
@@ -120,10 +120,9 @@ if (key === 'underglow') {
   <section class="section" aria-labelledby="does-title"><div class="wrap">
     <header class="section-head" data-reveal><p class="eyebrow">Capabilities</p><h2 class="h2" id="does-title">What it does. What it doesn't.</h2></header>
     <div class="does does-lg">
-      <ul class="yes"><h3>Planned</h3>${p.planned.map((x) => `<li>${x}</li>`).join('')}</ul>
-      <ul class="no"><h3>Not promised</h3>${p.notPromised.map((x) => `<li>${x}</li>`).join('')}</ul>
+      <ul class="yes"><h3>What you get</h3>${p.planned.map((x) => `<li>${x}</li>`).join('')}</ul>
+      <ul class="no"><h3>Not included</h3>${p.notPromised.map((x) => `<li>${x}</li>`).join('')}</ul>
     </div>
-    <p class="hint" style="margin-top:16px">Final features depend on the strands and controller we source. We'll update this list as hardware is confirmed.</p>
   </div></section>
 
   <section class="section" style="padding-top:0"><div class="wrap">
