@@ -150,7 +150,7 @@ export function kitContents(v) {
     : v.technology === 'rgb'
     ? [
         [`${n} × 100 m color-changing pixel strings`, `${num(n * 1000)} pixels total, 1,000 per string, 10 cm spacing, 12V.`],
-        [`${n} ESP32 WLED app controllers`, 'One per string. Phone app control, built-in mic for music sync.'],
+        [`${v.controllerQty} ESP32 WLED app controllers`, 'Two per string, 500 pixels each. Phone app control, built-in mic for music sync.'],
         ['Fused 10AWG battery harness', 'SAE plug to ring terminals with inline fuse, for a clean 12V hookup.'],
         ['12V power pack or engine running', 'The strings draw real power. Run them with the engine on or from a 12V power pack.', false],
       ]
