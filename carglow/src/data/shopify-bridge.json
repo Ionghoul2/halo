@@ -258,19 +258,19 @@
     },
     "powerAdapter": {
       "title": "Car Glow Power Station Adapter",
-      "blurb": "Run a color-changing or mapping kit from your own power station. 12V 30A (360W) supply plus fused 10AWG SAE lead. Power station not included.",
+      "blurb": "Run a color-changing or mapping kit from your own power station. Pyle 13.8V 30A bench supply with a US wall plug, plus a fused 10AWG SAE cable. Power station not included.",
       "productGid": "gid://shopify/Product/9828910498049",
       "variants": {
         "CG-PSA-30A": {
-          "label": "12V 30A adapter",
-          "priceUSD": 55,
+          "label": "Supply + fused cable",
+          "priceUSD": 199,
           "variantNumericId": "51466685415681",
-          "availableForSale": false,
+          "availableForSale": true,
           "variantGid": "gid://shopify/ProductVariant/51466685415681"
         }
       },
-      "status": "DRAFT",
-      "hiddenReason": "2026-12-02: Nilight PSU is open-frame (AC screw terminals, no plug). Hidden until a safe plug-in 12V 30A supply is sourced."
+      "status": "ACTIVE",
+      "image": "https://cdn.shopify.com/s/files/1/0853/6853/7345/files/ff7f0c2c-9aa5-4ee3-8c07-cabcd1643ff4.jpg?v=1796271422&width=800"
     }
   }
 }

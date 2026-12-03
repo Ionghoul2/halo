@@ -731,7 +731,7 @@ export function addonSection() {
     </header>
     <ul class="addon-grid">${addons.map((a) => `
       <li class="addon-card" data-reveal>
-        ${/Eyes/i.test(a.title) ? video('car-eyes-broll', 'addon-video') : ''}
+        ${/Eyes/i.test(a.title) ? video('car-eyes-broll', 'addon-video') : a.image ? `<img class="addon-img" src="${a.image}" alt="${a.title}" loading="lazy" width="800" height="800">` : ''}
         <h3 class="h3">${a.title}</h3>
         <p>${a.blurb}</p>
         <ul class="addon-options">${a.options.map((o) => `
