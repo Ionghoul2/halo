@@ -5,6 +5,7 @@ import {
 
 const key = document.documentElement.dataset.product;
 const main = document.querySelector('#main');
+if (key === 'mapping' || key === 'underglow') location.replace(BASE + 'index.html'); // paused on the site
 renderChrome(key, { buybar: key !== 'underglow' });
 
 const GALLERY = {
@@ -30,14 +31,14 @@ const install = `
 function sizeTable(tech) {
   return `<div class="table-scroll"><table class="price-table">
     <caption class="sr-only">Sizes and prices</caption>
-    <thead><tr><th scope="col">Size</th><th scope="col">Length</th><th scope="col">Typical vehicles</th><th scope="col">Lights</th><th scope="col">Kit</th><th scope="col">+ Underglow</th></tr></thead>
+    <thead><tr><th scope="col">Size</th><th scope="col">Length</th><th scope="col">Typical vehicles</th><th scope="col">Lights</th><th scope="col">Kit</th></tr></thead>
     <tbody>${SIZES.map((s) => {
       const z = catalog.sizes[s];
       return `<tr><th scope="row">${z.name}</th><td>${z.lengthFt} ft</td><td>${z.examples}</td>
         <td>${num(variantFor(tech, s, false).plannedLEDCount)}</td>
-        <td>${money(variantFor(tech, s, false).ownerTargetPrice)}</td><td>${priceLabel(variantFor(tech, s, true))}</td></tr>`;
+        <td>${money(variantFor(tech, s, false).ownerTargetPrice)}</td></tr>`;
     }).join('')}
-    <tr><th scope="row">Custom</th><td>over 20 ft</td><td>${catalog.sizes.CUSTOM.examples}</td><td colspan="3">Fitment check required</td></tr>
+    <tr><th scope="row">Custom</th><td>over 20 ft</td><td>${catalog.sizes.CUSTOM.examples}</td><td colspan="2">Fitment check required</td></tr>
     </tbody></table></div>`;
 }
 

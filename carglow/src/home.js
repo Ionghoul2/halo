@@ -1,6 +1,6 @@
 import {
   BASE, catalog, gsap, ScrollTrigger, reduceMotion, money, priceRange, statusLabel, productUrl, pageUrl, video,
-  setState, renderChrome, addonSection, initMotion, initReveals, playIfAllowed, isPaused, onMotionChange,
+  setState, renderChrome, addonSection, ORDER_BY, initMotion, initReveals, playIfAllowed, isPaused, onMotionChange,
 } from './shared.js';
 
 renderChrome();
@@ -34,7 +34,6 @@ const tabEls = [...tabsEl.children];
 const KITS = [
   { key: 'static', media: 'film-static' },
   { key: 'rgb', media: 'film-rgb' },
-  { key: 'mapping', media: 'film-mapping' },
 ].map((k) => {
   const p = catalog.products[k.key];
   return { ...k, name: p.name, meta: `From ${money(priceRange(k.key)[0])} · ${statusLabel(p.status)}`, text: p.tagline };
@@ -70,8 +69,7 @@ function renderDeck() {
   deckEl.querySelector('[data-deck-link]').href = productUrl(k.key);
   deckEl.querySelector('[data-deck-choose]').textContent = k.key === 'mapping' ? 'Join the waitlist' : 'Choose this kit';
 }
-deckEl.querySelector('[data-deck-addon]').textContent =
-  `Add RGBIC underglow to any kit from +${money(catalog.underglow.S.upcharge)}.`;
+deckEl.querySelector('[data-deck-addon]').textContent = ORDER_BY;
 deckEl.querySelector('[data-deck-choose]').addEventListener('click', () => {
   setState({ tech: KITS[deckActive].key });
   location.href = pageUrl('build');

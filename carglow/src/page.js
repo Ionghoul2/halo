@@ -51,7 +51,7 @@ if (page === 'build') {
 if (page === 'pricing') {
   document.title = 'Pricing · Car Glow';
   main.innerHTML = `
-  ${head('Pricing', 'Every kit, <span class="glow-text">one table.</span>', 'Live prices. The top price is the kit; the one under it adds RGBIC underglow. Tap a price to start that build.')}
+  ${head('Pricing', 'Every kit, <span class="glow-text">one table.</span>', 'Live prices for every kit and size. Tap a price to start that build.')}
   <section class="section page-first" data-tint="rgb"><div class="wrap">
     <div class="table-scroll" data-reveal><table class="price-table" data-price-table></table></div>
     <p class="fine table-note">Prices in US dollars. Standard shipping is $12, free on orders of $70 or more.</p>
@@ -61,7 +61,7 @@ if (page === 'pricing') {
   const table = main.querySelector('[data-price-table]');
   table.innerHTML = `<caption class="sr-only">Prices for all 18 kits</caption>
     <thead><tr><th scope="col">Lighting</th>${SIZES.map((s) => `<th scope="col">${catalog.sizes[s].name}<small>${catalog.sizes[s].lengthFt} ft</small></th>`).join('')}</tr></thead>
-    <tbody>${TECHS.map((t) => `<tr><th scope="row">${catalog.products[t].name}</th>${SIZES.map((s) => `<td>${[false, true].map((ug) => {
+    <tbody>${TECHS.map((t) => `<tr><th scope="row">${catalog.products[t].name}</th>${SIZES.map((s) => `<td>${[false].map((ug) => {
       const v = variantFor(t, s, ug);
       const label = `${catalog.products[t].name}, ${catalog.sizes[s].name}${ug ? ', with underglow' : ''}: ${priceLabel(v)}`;
       return `<button type="button" class="price-cell${ug ? ' with-ug' : ''}" data-cell="${v.sku}" data-t="${t}" data-s="${s}" data-u="${ug ? 1 : 0}" aria-pressed="false" aria-label="${label}">${ug ? '<small>+ glow</small>' : ''}${priceLabel(v)}</button>`;
@@ -81,14 +81,14 @@ if (page === 'pricing') {
 if (page === 'install') {
   document.title = 'Installation · Car Glow';
   main.innerHTML = `
-  ${head('Installation', 'How it goes on. <span class="glow-text">And comes off.</span>', 'Five steps, start to finish. Every kit ships with a printed guide and a video.')}
+  ${head('Installation', 'How it goes on. <span class="glow-text">And comes off.</span>', 'Five steps, start to finish. Parts ship straight from our suppliers; this page is your setup guide.')}
   <section class="section page-first" data-tint="warm"><div class="wrap install-grid">
     <ol class="steps">
-      <li data-reveal><h3>Prep the surface</h3><p>Wash and dry the panels. Wipe each mounting point with the included prep wipes.</p></li>
-      <li data-reveal><h3>Mount the strands</h3><p>Clips and tape matched to your panel material, over protective film where needed. Magnets won't hold on aluminum, fiberglass or plastic.</p></li>
+      <li data-reveal><h3>Prep the surface</h3><p>Wash and dry the panels. Wipe each mounting point with rubbing alcohol so tape and clips grip.</p></li>
+      <li data-reveal><h3>Mount the strands</h3><p>Use painter's tape (included in Static kits) or automotive-safe clips. Tape over protective film if you're worried about paint. Magnets won't hold on aluminum, fiberglass or plastic.</p></li>
       <li data-reveal><h3>Route and power</h3><p>Run leads along seams to the fused battery harness, or to a 12V 30A supply on a power station. Never the cigarette-lighter socket.</p></li>
       <li data-reveal><h3>Set up the controller</h3><p>Pair the app. On color-changing and mapping kits, set the brightness cap on every controller first (Config → LED Preferences → max current, 30 A split across your controllers). Then pick colors or effects. Mapping kits add a layout step.</p></li>
-      <li data-reveal><h3>Remove and store</h3><p>Peel slowly, clean residue, coil strands on the included reels.</p></li>
+      <li data-reveal><h3>Remove and store</h3><p>Peel tape slowly, clean any residue, and coil the strands loosely for storage.</p></li>
     </ol>
     <div class="install-media">
       ${video('clip-mount-bmw')}${video('pixel-install-lambo')}

@@ -15,7 +15,10 @@ export const money = (n) =>
   n == null ? 'Not set' : new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
 export const num = (n) => new Intl.NumberFormat('en-US').format(n);
 
-export const TECHS = ['static', 'rgb', 'mapping'];
+// Graphic Mapping and underglow are paused on the site (2026-12-02): not shown, not sold.
+export const TECHS = ['static', 'rgb'];
+export const SHOW_UNDERGLOW = false;
+export const ORDER_BY = "Order by Dec 8 for the best chance of delivery before Christmas. Delivery takes 7 to 15 business days, so we can't guarantee a date.";
 export const SIZES = ['S', 'M', 'L'];
 export const SLUG = { static: 'static-classic', rgb: 'color-changing-rgb', mapping: 'graphic-mapping', underglow: 'rgbic-underglow' };
 export const productUrl = (key) => `${BASE}products/${SLUG[key]}/index.html`;
@@ -95,6 +98,8 @@ const read = (k, fallback) => {
 };
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage blocked */ } };
 export const state = { ...DEFAULT, ...read(KEY, {}) };
+if (!TECHS.includes(state.tech)) state.tech = DEFAULT.tech;
+if (!SHOW_UNDERGLOW) state.ug = false;
 const listeners = new Set();
 export function setState(patch) {
   Object.assign(state, patch, { touched: true });
@@ -208,7 +213,7 @@ export function renderChrome(active = '', { buybar = false } = {}) {
   const cur = (k) => (active === k ? 'aria-current="page"' : '');
   const pages = [['collection', 'Collection', `${BASE}index.html#collection`], ['build', 'Build', pageUrl('build')],
     ['pricing', 'Pricing', pageUrl('pricing')], ['install', 'Install', pageUrl('install')]];
-  const products = [['static', 'Static Classic'], ['rgb', 'Color-Changing RGB'], ['mapping', 'Graphic Mapping'], ['underglow', 'RGBIC Underglow']];
+  const products = [['static', 'Static Classic'], ['rgb', 'Color-Changing RGB']];
   document.body.insertAdjacentHTML('afterbegin', `
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav">
@@ -247,7 +252,11 @@ export function renderChrome(active = '', { buybar = false } = {}) {
     <div class="footer-inner">
       <a class="wordmark" href="${BASE}index.html">CAR<span class="dot" aria-hidden="true"></span>GLOW</a>
       <nav aria-label="Footer">${pages.map(([, l, h]) => `<a href="${h}">${l}</a>`).join('')}${products.map(([k, l]) => `<a href="${productUrl(k)}">${l}</a>`).join('')}</nav>
-      <p class="fine">Secure checkout by Shopify. Ships in 7 to 15 business days. Standard shipping $12, free on orders of $70 or more.
+      <nav class="footer-help" aria-label="Help">
+        <a href="/pages/contact">Contact us</a><a href="/policies/shipping-policy">Shipping</a><a href="/policies/refund-policy">Returns &amp; refunds</a><a href="/policies/privacy-policy">Privacy</a><a href="/policies/terms-of-service">Terms</a>
+      </nav>
+      <p class="fine"><strong>${ORDER_BY}</strong></p>
+      <p class="fine">Secure checkout by Shopify. Standard shipping $12, free on orders of $70 or more.
       All footage is third-party reference footage showing the look, not Car Glow hardware.
       Decorative lighting is for parked display and private property. Check your local vehicle lighting laws.</p>
     </div>
@@ -576,7 +585,7 @@ export function mountBuilder(root, { lockTech = null } = {}) {
         <div class="opt-row">${SIZES.map(sizeBtn).join('')}</div>
       </fieldset>
 
-      <fieldset class="step">
+      <fieldset class="step" ${SHOW_UNDERGLOW ? '' : 'hidden'}>
         <legend><span class="step-n">${lockTech ? 3 : 4}</span> Underglow</legend>
         <div class="opt-row opt-row-2">
           <button type="button" class="opt" data-ug="0" aria-pressed="false"><span class="opt-title">No underglow</span><span class="opt-sub">Body lights only</span></button>
@@ -658,7 +667,8 @@ export function mountBuilder(root, { lockTech = null } = {}) {
     if (!email.checkValidity()) { msg.textContent = 'Enter a valid email address.'; email.focus(); return; }
     const v = variantFor(state.tech, state.size, state.ug);
     write('carglow:waitlist', { email: email.value, sku: v.sku, vehicle: [state.year, state.make, state.model].filter(Boolean).join(' '), at: Date.now() });
-    msg.textContent = 'Saved in this browser only. Signups are not connected to an inbox yet.';
+    msg.innerHTML = 'Thanks. To make sure we see it, please <a href="/pages/contact">send us a message</a> with your vehicle and length.';
+    location.href = '/pages/contact';
   });
   loadModels();
 
