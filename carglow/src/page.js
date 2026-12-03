@@ -86,8 +86,8 @@ if (page === 'install') {
     <ol class="steps">
       <li data-reveal><h3>Prep the surface</h3><p>Wash and dry the panels. Wipe each mounting point with the included prep wipes.</p></li>
       <li data-reveal><h3>Mount the strands</h3><p>Clips and tape matched to your panel material, over protective film where needed. Magnets won't hold on aluminum, fiberglass or plastic.</p></li>
-      <li data-reveal><h3>Route and power</h3><p>Run leads along seams to a fused power system sized for the real load.</p></li>
-      <li data-reveal><h3>Set up the controller</h3><p>Pair the remote or app, pick colors or effects. Mapping kits add a layout step.</p></li>
+      <li data-reveal><h3>Route and power</h3><p>Run leads along seams to the fused battery harness, or to a 12V 30A supply on a power station. Never the cigarette-lighter socket.</p></li>
+      <li data-reveal><h3>Set up the controller</h3><p>Pair the app. On color-changing and mapping kits, set the brightness cap on every controller first (Config → LED Preferences → max current, 30 A split across your controllers). Then pick colors or effects. Mapping kits add a layout step.</p></li>
       <li data-reveal><h3>Remove and store</h3><p>Peel slowly, clean residue, coil strands on the included reels.</p></li>
     </ol>
     <div class="install-media">
@@ -97,7 +97,7 @@ if (page === 'install') {
   </div>
   <div class="wrap"><div class="safety" data-reveal>
     <h3>Power and safety</h3>
-    <p>Thousands of LEDs draw real current. Every kit's power system will be designed and fused for its actual load and reviewed before sale. Never run hundreds of watts through a cigarette-lighter socket. We'll publish install times once we've timed real installs.</p>
+    <p>Thousands of LEDs draw real current. At full white, a large color-changing kit could pull several kilowatts, so pixel kits are capped at 30 A total (about 360 W at 12V) in the WLED app. Color-changing kits: 7,500 mA per controller on Small, 5,000 mA on Medium, 3,750 mA on Large. Mapping kits: 3,750 / 2,500 / 1,875 mA. Your exact number is listed in your kit contents. Run with the engine idling, not while driving, or from a power station through a 12V 30A supply. Never run hundreds of watts through a cigarette-lighter socket. We'll publish install times once we've timed real installs.</p>
   </div>
   <div class="cta-row page-cta"><a class="btn btn-glow" href="${pageUrl('build')}">Start your build</a></div></div>
   </section>`;

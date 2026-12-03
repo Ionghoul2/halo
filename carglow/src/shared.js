@@ -137,6 +137,15 @@ async function fetchModels(make, year) {
   return [...new Set(data.Results.map((r) => r.Model_Name))].sort();
 }
 
+/* ---------- brightness cap: pixel kits are limited to 30 A total (~360 W at 12V) ---------- */
+export const KIT_CURRENT_CAP_A = 30;
+export const capPerControllerMA = (v) => Math.floor((KIT_CURRENT_CAP_A * 1000) / v.controllerQty);
+const capItem = (v) => [
+  'Brightness cap: 30 A total',
+  `Before first use, open each controller in the WLED app and set the brightness limiter (Config → LED Preferences → max current) to ${num(capPerControllerMA(v))} mA. That keeps the whole kit near 360 W, inside the controller and harness ratings. Full white uncapped would draw several kilowatts.`,
+  'Setup step',
+];
+
 /* ---------- kit contents (what ships, per DSers supplier mapping) ---------- */
 export function kitContents(v) {
   const n = v.strands;
@@ -153,12 +162,14 @@ export function kitContents(v) {
         [`${n} × 100 m color-changing pixel strings`, `${num(n * 1000)} pixels total, 1,000 per string, 10 cm spacing, 12V.`],
         [`${v.controllerQty} ESP32 WLED app controllers`, 'Two per string, 500 pixels each. Phone app control, built-in mic for music sync.'],
         ['Fused 10AWG battery harness', 'SAE plug to ring terminals with inline fuse, for a clean 12V hookup.'],
-        ['12V power pack or engine running', 'The strings draw real power. Run them with the engine on or from a 12V power pack.', false],
+        ['Power: engine idling or a power station', 'Run with the engine idling, or from a power station through a 12V 30A supply. Never through the cigarette-lighter socket.', false],
+        capItem(v),
       ]
     : [
         [`${n} × 1,000-pixel addressable strings`, `${num(n * 1000)} pixels total, 2 cm spacing, 12V.`],
         [`${v.controllerQty} ESP32 WLED app controllers`, 'Phone app control, built-in mic for music sync.'],
-        ['12V power supply', 'Not in the kit. Needs a 12V supply sized to the strings.', false],
+        ['12V power supply', 'Not in the kit. Use a 12V 30A supply, or the engine idling with a fused harness.', false],
+        capItem(v),
       ];
   if (v.underglow) items.push([catalog.underglow[v.size].name + ' underglow', 'Own controller unless sync is tested.']);
   return items;
@@ -691,7 +702,7 @@ export function mountBuilder(root, { lockTech = null } = {}) {
     if (priceLabel(v) === 'Sold out') { shown.v = null; priceEl.textContent = 'Sold out'; }
     else if (reduceMotion || shown.v === null) { shown.v = v.ownerTargetPrice; priceEl.textContent = money(shown.v); }
     else gsap.to(shown, { v: v.ownerTargetPrice, duration: 0.5, ease: 'power2.out', overwrite: true, onUpdate: () => { priceEl.textContent = money(Math.round(shown.v)); } });
-    $('[data-sum-contents]').innerHTML = kitContents(v).map(([a, b, inc = true]) => `<li><strong>${a}</strong><span>${b}</span><em>${inc ? 'Included' : 'Not included'}</em></li>`).join('');
+    $('[data-sum-contents]').innerHTML = kitContents(v).map(([a, b, inc = true]) => `<li><strong>${a}</strong><span>${b}</span><em>${inc === true ? 'Included' : inc === false ? 'Not included' : inc}</em></li>`).join('');
     const custom = rec?.size === 'CUSTOM';
     const fit = $('[data-sum-fit]');
     fit.hidden = !custom;
