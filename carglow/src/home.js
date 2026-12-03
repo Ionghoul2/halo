@@ -1,9 +1,10 @@
 import {
   BASE, catalog, gsap, ScrollTrigger, reduceMotion, money, priceRange, statusLabel, productUrl, pageUrl, video,
-  setState, renderChrome, initMotion, initReveals, playIfAllowed, isPaused, onMotionChange,
+  setState, renderChrome, addonSection, initMotion, initReveals, playIfAllowed, isPaused, onMotionChange,
 } from './shared.js';
 
 renderChrome();
+document.querySelector('#final')?.insertAdjacentHTML('beforebegin', addonSection());
 document.querySelectorAll('[data-video]').forEach((el) => {
   el.outerHTML = video(el.dataset.video, el.dataset.class || '');
 });

@@ -1,6 +1,6 @@
 import {
   TECHS, SIZES, catalog, money, state, setState, subscribe, variantFor, pageUrl, video, kitContents, priceLabel,
-  renderChrome, initMotion, initReveals, mountBuilder, buyableAddons,
+  renderChrome, initMotion, initReveals, mountBuilder, addonSection,
 } from './shared.js';
 
 const page = document.documentElement.dataset.page;
@@ -27,29 +27,6 @@ const FAQ = `
     </div>
   </div></section>`;
 
-// Shown only once at least one add-on has a live Shopify variant (see shopify-bridge.json).
-function addonSection() {
-  const addons = buyableAddons();
-  if (!addons.length) return '';
-  return `
-  <section class="section" id="addons" aria-labelledby="addons-title"><div class="wrap">
-    <header class="section-head" data-reveal>
-      <p class="eyebrow">Available now</p>
-      <h2 class="h2" id="addons-title">Add-ons you can order today.</h2>
-      <p class="lede">Ships from our suppliers to US addresses. Secure checkout by Shopify.</p>
-    </header>
-    <ul class="addon-grid">${addons.map((a) => `
-      <li class="addon-card" data-reveal>
-        ${/Eyes/i.test(a.title) ? video('car-eyes-broll', 'addon-video') : ''}
-        <h3 class="h3">${a.title}</h3>
-        <p>${a.blurb}</p>
-        <ul class="addon-options">${a.options.map((o) => `
-          <li><span>${o.label}</span><a class="btn btn-glow" href="${o.url}" target="_blank" rel="noopener" data-addon="${o.sku}">Checkout · ${money(o.priceUSD)}</a></li>`).join('')}
-        </ul>
-      </li>`).join('')}
-    </ul>
-  </div></section>`;
-}
 
 if (page === 'build') {
   document.title = 'Build your kit · Car Glow';
