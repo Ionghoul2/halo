@@ -5,7 +5,7 @@ import {
 
 const key = document.documentElement.dataset.product;
 const main = document.querySelector('#main');
-if (key === 'mapping' || key === 'underglow') location.replace(BASE + 'index.html'); // paused on the site
+if (key === 'mapping' || key === 'underglow') location.replace('/'); // paused on the site
 renderChrome(key, { buybar: key !== 'underglow' });
 
 const GALLERY = {
