@@ -85,8 +85,8 @@ if (page === 'install') {
   <section class="section page-first" data-tint="warm"><div class="wrap install-grid">
     <ol class="steps">
       <li data-reveal><h3>Prep the surface</h3><p>Wash and dry the panels. Wipe each mounting point with rubbing alcohol so tape and clips grip.</p></li>
-      <li data-reveal><h3>Mount the strands</h3><p>Use painter's tape (included in Static kits) or automotive-safe clips. Tape over protective film if you're worried about paint. Magnets won't hold on aluminum, fiberglass or plastic.</p></li>
-      <li data-reveal><h3>Route and power</h3><p>Run leads along seams to the fused battery harness, or to a 12V 30A supply on a power station. Never the cigarette-lighter socket.</p></li>
+      <li data-reveal><h3>Mount the strands</h3><p>Use the painter's tape in your kit, or automotive-safe clips. Tape over protective film if you're worried about paint. Magnets won't hold on aluminum, fiberglass or plastic.</p></li>
+      <li data-reveal><h3>Route and power</h3><p>Run leads along seams to the fused battery harness. Static kits plug the inverter into the harness's 20A socket adapter; color-changing kits wire to the harness or to a 12V 30A supply on a power station. Never the car's dash socket.</p></li>
       <li data-reveal><h3>Set up the controller</h3><p>Pair the app. On color-changing and mapping kits, set the brightness cap on every controller first (Config → LED Preferences → max current, 30 A split across your controllers). Then pick colors or effects. Mapping kits add a layout step.</p></li>
       <li data-reveal><h3>Remove and store</h3><p>Peel tape slowly, clean any residue, and coil the strands loosely for storage.</p></li>
     </ol>

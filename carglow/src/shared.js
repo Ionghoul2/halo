@@ -158,7 +158,9 @@ export function kitContents(v) {
   const items = v.technology === 'static'
     ? [
         [`${n} × 100 m multicolor light strings`, `${num(n * 1000)} lights total, 1,000 per string, US plug.`],
-        ['300W car power inverter', 'Plugs into your 12V socket and powers the strings.'],
+        ['300W car power inverter', 'Powers the strings from 12V. Plugs into the battery adapter below, not your dash socket.'],
+        ['Fused 10AWG battery harness + 20A socket adapter', 'Ring terminals on the battery, SAE plug to a 20A lighter socket for the inverter. Bypasses the 10 to 15A dash socket.'],
+        ['Power: engine idling', 'Run with the engine idling so the battery stays charged.', false],
         [`${tape} rolls of painter's tape (50 m)`, 'Holds the strings to the paint.'],
         ['5-piece trim tool kit', 'No-scratch plastic pry tools for tucking wires.'],
       ]
@@ -167,6 +169,8 @@ export function kitContents(v) {
         [`${n} × 100 m color-changing pixel strings`, `${num(n * 1000)} pixels total, 1,000 per string, 10 cm spacing, 12V.`],
         [`${v.controllerQty} ESP32 WLED app controllers`, 'Two per string, 500 pixels each. Phone app control, built-in mic for music sync.'],
         ['Fused 10AWG battery harness', 'SAE plug to ring terminals with inline fuse, for a clean 12V hookup.'],
+        [`${tape} rolls of painter's tape (50 m)`, 'Holds the strings to the paint.'],
+        ['5-piece trim tool kit', 'No-scratch plastic pry tools for tucking wires.'],
         ['Power: engine idling or a power station', 'Run with the engine idling, or from a power station through a 12V 30A supply. Never through the cigarette-lighter socket.', false],
         capItem(v),
       ]
