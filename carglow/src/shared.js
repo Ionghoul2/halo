@@ -18,7 +18,7 @@ export const num = (n) => new Intl.NumberFormat('en-US').format(n);
 // Graphic Mapping is the hero product. Underglow is sold as a kit add-on and on its own.
 export const TECHS = ['static', 'rgb', 'mapping'];
 export const SHOW_UNDERGLOW = true;
-export const ORDER_BY = "Order by Dec 8 for the best chance of delivery before Christmas.";
+export const ORDER_BY = "Christmas: order Static Classic by Dec 16 (arrives in 2–5 business days). Other kits: order by Dec 8.";
 export const SIZES = ['S', 'M', 'L'];
 export const SLUG = { static: 'static-classic', rgb: 'color-changing-rgb', mapping: 'graphic-mapping', underglow: 'rgbic-underglow' };
 export const productUrl = (key) => `${BASE}products/${SLUG[key]}/index.html`;
@@ -157,15 +157,16 @@ const capItem = (v) => [
 /* ---------- kit contents (what ships, per DSers supplier mapping) ---------- */
 export function kitContents(v) {
   const n = v.strands;
-  const tape = { S: 2, M: 2, L: 3 }[v.size];
+  const tape = v.technology === 'static' ? { S: 2, M: 2, L: 4 }[v.size] : { S: 2, M: 2, L: 3 }[v.size];
   const items = v.technology === 'static'
     ? [
-        [`${n} × 100 m multicolor light strings`, `${num(n * 1000)} lights total, 1,000 per string, US plug.`],
+        [`${n} × 328 ft (100 m) multicolor light strings`, `${num(n * 1000)} lights total, 1,000 per string, US plug, remote with 8 modes and timer.`],
         ['300W car power inverter', 'Powers the strings from 12V. Plugs into the battery adapter below, not your dash socket.'],
         ['Fused 10AWG battery harness + 20A socket adapter', 'Ring terminals on the battery, SAE plug to a 20A lighter socket for the inverter. Bypasses the 10 to 15A dash socket.'],
         ['Power: engine idling', 'Run with the engine idling so the battery stays charged.', false],
-        [`${tape} rolls of painter's tape (50 m)`, 'Holds the strings to the paint.'],
+        [`${tape} rolls of painter's tape`, 'Holds the strings to the paint.'],
         ['5-piece trim tool kit', 'No-scratch plastic pry tools for tucking wires.'],
+        ...(n > 2 ? [['3-outlet splitter', 'Lets every string plug into the inverter.']] : []),
       ]
     : v.technology === 'rgb'
     ? [
@@ -747,6 +748,9 @@ Kit: ${catalog.products[state.tech].name}, ${catalog.sizes[state.size]?.name || 
     buy.textContent = buyUrl ? `Checkout · ${money(v.ownerTargetPrice)}` : '';
     if (buyUrl) buy.href = buyUrl; else buy.removeAttribute('href');
     $('[data-sum-ship]').hidden = !buyUrl;
+    $('[data-sum-ship]').innerHTML = s.tech === 'static'
+      ? (s.ug ? '<strong>Lights arrive in 2–5 business days.</strong> Underglow ships separately and takes longer.' : '<strong>Arrives in 2–5 business days</strong>, with tracking.')
+      : 'Ships with tracking to the US. <a href="/pages/faq">Delivery times</a>';
     $('[data-waitlist]').hidden = Boolean(buyUrl);
     $('[data-sum-fine]').hidden = Boolean(buyUrl);
   });

@@ -18,10 +18,10 @@ const install = `
     <div class="wrap">
       <header class="section-head" data-reveal><p class="eyebrow">Install and delivery</p><h2 class="h2" id="inst-title">What to expect.</h2></header>
       <div class="info-grid">
-        <div><h3>Installation</h3><p>Prep, mount, route power, set up the controller. Plan on real time for thousands of lights. We'll publish measured install times after test installs.</p>
+        <div><h3>Installation</h3><p>Prep, mount, route power, set up the controller. Most of the work is taping strings to the paint and tucking wires, with no drilling.</p>
           <p><a href="${BASE}install/index.html">See the install steps</a></p></div>
         <div><h3>Power</h3><p>Each kit gets a fused automotive power system sized to its real load. No high-current cigarette-lighter setups.</p></div>
-        <div><h3>Shipping</h3><p>Ships with tracking to the US. $12, free on orders of $70 or more. <a href="/pages/faq">Delivery times</a>.</p></div>
+        <div><h3>Shipping</h3><p>${key === 'static' ? '<strong>Arrives in 2–5 business days.</strong> ' : ''}Ships with tracking to the US. $12, free on orders of $70 or more. <a href="/pages/faq">Delivery times</a>.</p></div>
         <div><h3>Where to use it</h3><p>Parked displays, photos and private-property events. Check local laws before driving with exterior lights on.</p></div>
       </div>
     </div>

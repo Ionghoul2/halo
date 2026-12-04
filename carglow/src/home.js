@@ -36,7 +36,7 @@ const KITS = [
   { key: 'rgb', media: 'film-rgb' },
 ].map((k) => {
   const p = catalog.products[k.key];
-  return { ...k, name: p.name, meta: `From ${money(priceRange(k.key)[0])} · ${statusLabel(p.status)}`, text: p.tagline };
+  return { ...k, name: p.name, meta: `From ${money(priceRange(k.key)[0])} · ${k.key === 'static' ? 'Arrives in 2–5 days' : statusLabel(p.status)}`, text: p.tagline };
 });
 const deckEl = document.querySelector('#collection');
 const two = (n) => String(n).padStart(2, '0');
