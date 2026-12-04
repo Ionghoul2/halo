@@ -67,7 +67,7 @@ function renderDeck() {
   deckEl.querySelector('[data-deck-title]').textContent = k.name;
   deckEl.querySelector('[data-deck-text]').textContent = k.text;
   deckEl.querySelector('[data-deck-link]').href = productUrl(k.key);
-  deckEl.querySelector('[data-deck-choose]').textContent = k.key === 'mapping' ? 'Join the waitlist' : 'Choose this kit';
+  deckEl.querySelector('[data-deck-choose]').textContent = 'Choose this kit';
 }
 deckEl.querySelector('[data-deck-addon]').textContent = ORDER_BY;
 deckEl.querySelector('[data-deck-choose]').addEventListener('click', () => {
