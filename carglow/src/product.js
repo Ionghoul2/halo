@@ -5,7 +5,6 @@ import {
 
 const key = document.documentElement.dataset.product;
 const main = document.querySelector('#main');
-if (key === 'underglow') location.replace('/'); // paused on the site
 renderChrome(key, { buybar: key !== 'underglow' });
 
 const GALLERY = {
@@ -31,14 +30,14 @@ const install = `
 function sizeTable(tech) {
   return `<div class="table-scroll"><table class="price-table">
     <caption class="sr-only">Sizes and prices</caption>
-    <thead><tr><th scope="col">Size</th><th scope="col">Length</th><th scope="col">Typical vehicles</th><th scope="col">Lights</th><th scope="col">Kit</th></tr></thead>
+    <thead><tr><th scope="col">Size</th><th scope="col">Length</th><th scope="col">Typical vehicles</th><th scope="col">Lights</th><th scope="col">Kit</th><th scope="col">+ Underglow</th></tr></thead>
     <tbody>${SIZES.map((s) => {
       const z = catalog.sizes[s];
       return `<tr><th scope="row">${z.name}</th><td>${z.lengthFt} ft</td><td>${z.examples}</td>
         <td>${num(variantFor(tech, s, false).plannedLEDCount)}</td>
-        <td>${money(variantFor(tech, s, false).ownerTargetPrice)}</td></tr>`;
+        <td>${money(variantFor(tech, s, false).ownerTargetPrice)}</td><td>${priceLabel(variantFor(tech, s, true))}</td></tr>`;
     }).join('')}
-    <tr><th scope="row">Custom</th><td>over 20 ft</td><td>${catalog.sizes.CUSTOM.examples}</td><td colspan="2">Fitment check required</td></tr>
+    <tr><th scope="row">Custom</th><td>over 20 ft</td><td>${catalog.sizes.CUSTOM.examples}</td><td colspan="3">Fitment check required</td></tr>
     </tbody></table></div>`;
 }
 
@@ -51,8 +50,8 @@ if (key === 'underglow') {
         <p class="eyebrow">Car Glow · Underglow</p>
         <h1 class="display">RGBIC <span class="glow-text">underglow.</span></h1>
         <span class="status s-early-access">Available now</span>
-        <p class="lede">Flowing multi-color light under the car. Add it to any body kit, or buy it on its own once verified.</p>
-        <p class="p-price">Add-on <strong>+$45</strong> Small/Medium · <strong>+$58</strong> Large · Standalone price not set</p>
+        <p class="lede">Flowing multi-color light under the car, controlled from your phone. Add it to any body kit, or buy it on its own.</p>
+        <p class="p-price">Add-on <strong>+$45</strong> Small/Medium · <strong>+$58</strong> Large · On its own from <strong>$41.99</strong></p>
         <div class="cta-row"><button type="button" class="btn btn-glow" data-ug-toggle></button><a class="btn btn-ghost" href="${BASE}build/index.html">Build a full kit</a></div>
         <p class="hint" data-ug-now aria-live="polite"></p>
         <div class="swatches" role="group" aria-label="Preview a glow color" data-swatches></div>
@@ -66,7 +65,7 @@ if (key === 'underglow') {
       <div class="info-grid" style="display:grid"><div><h3>Standard · 4 pieces</h3><p>For Small and Medium vehicles. Front, rear and two side bars.</p><p><strong>+$45</strong> with any kit</p></div></div>
       <div class="info-grid" style="display:grid"><div><h3>Extended XL · 6 pieces</h3><p>For Large vehicles. Extra side coverage for longer wheelbases.</p><p><strong>+$58</strong> with any kit</p></div></div>
     </div>
-    <p class="hint" style="margin-top:18px">Bar lengths, mounts, controller and power are pending supplier verification. Underglow runs on its own controller; we won't claim sync with body lights until we've tested it.</p>
+    <p class="hint" style="margin-top:18px">App-controlled RGBIC bars with their own controller, so colors are set separately from the body lights. Complete kits add fuse taps and 3M VHB mounting tape.</p>
   </div></section>
   <section class="section" style="padding-top:0"><div class="wrap gallery">
     <figure>${video('aventador-underglow')}<figcaption>Rainbow and red underglow with body lighting. Reference footage.</figcaption></figure>

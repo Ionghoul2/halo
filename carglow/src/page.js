@@ -22,7 +22,7 @@ const FAQ = `
       <details><summary>Will it damage my paint?</summary><p>We're choosing mounting materials panel by panel and testing removal. We won't promise zero damage on every finish. Clean surfaces, the included film and slow removal matter most.</p></details>
       <details><summary>How do you pick my size?</summary><p>Mostly by vehicle length: Small up to 15 ft, Medium up to 17 ft, Large up to 20 ft. Over 20 ft, vans and unusual shapes get a manual fitment check.</p></details>
       <details><summary>Can I upload my own graphics?</summary><p>That's the goal for Graphic Mapping. Animation options depend on the included controller and app. Contact us before ordering a custom design.</p></details>
-      <details><summary>Does underglow sync with the body lights?</summary><p>Not by default. Underglow runs on its own controller unless we test and confirm sync.</p></details>
+      <details><summary>Does underglow sync with the body lights?</summary><p>No. Underglow has its own app controller, so you set its colors separately from the body lights.</p></details>
       <details><summary>When can I buy?</summary><p>Now. Pick your kit and size, then check out securely with Shopify.</p></details>
     </div>
   </div></section>`;
@@ -51,7 +51,7 @@ if (page === 'build') {
 if (page === 'pricing') {
   document.title = 'Pricing · Car Glow';
   main.innerHTML = `
-  ${head('Pricing', 'Every kit, <span class="glow-text">one table.</span>', 'Live prices for every kit and size. Tap a price to start that build.')}
+  ${head('Pricing', 'Every kit, <span class="glow-text">one table.</span>', 'Live prices. The top price is the kit; the one under it adds RGBIC underglow. Tap a price to start that build.')}
   <section class="section page-first" data-tint="rgb"><div class="wrap">
     <div class="table-scroll" data-reveal><table class="price-table" data-price-table></table></div>
     <p class="fine table-note">Prices in US dollars. Standard shipping is $12, free on orders of $70 or more.</p>
@@ -61,7 +61,7 @@ if (page === 'pricing') {
   const table = main.querySelector('[data-price-table]');
   table.innerHTML = `<caption class="sr-only">Prices for all 18 kits</caption>
     <thead><tr><th scope="col">Lighting</th>${SIZES.map((s) => `<th scope="col">${catalog.sizes[s].name}<small>${catalog.sizes[s].lengthFt} ft</small></th>`).join('')}</tr></thead>
-    <tbody>${TECHS.map((t) => `<tr><th scope="row">${catalog.products[t].name}</th>${SIZES.map((s) => `<td>${[false].map((ug) => {
+    <tbody>${TECHS.map((t) => `<tr><th scope="row">${catalog.products[t].name}</th>${SIZES.map((s) => `<td>${[false, true].map((ug) => {
       const v = variantFor(t, s, ug);
       const label = `${catalog.products[t].name}, ${catalog.sizes[s].name}${ug ? ', with underglow' : ''}: ${priceLabel(v)}`;
       return `<button type="button" class="price-cell${ug ? ' with-ug' : ''}" data-cell="${v.sku}" data-t="${t}" data-s="${s}" data-u="${ug ? 1 : 0}" aria-pressed="false" aria-label="${label}">${ug ? '<small>+ glow</small>' : ''}${priceLabel(v)}</button>`;

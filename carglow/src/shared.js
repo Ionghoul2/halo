@@ -15,9 +15,9 @@ export const money = (n) =>
   n == null ? 'Not set' : new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
 export const num = (n) => new Intl.NumberFormat('en-US').format(n);
 
-// Underglow is paused on the site (2026-12-02). Graphic Mapping is the hero product and stays on.
+// Graphic Mapping is the hero product. Underglow is sold as a kit add-on and on its own.
 export const TECHS = ['static', 'rgb', 'mapping'];
-export const SHOW_UNDERGLOW = false;
+export const SHOW_UNDERGLOW = true;
 export const ORDER_BY = "Order by Dec 8 for the best chance of delivery before Christmas. Delivery takes 7 to 15 business days, so we can't guarantee a date.";
 export const SIZES = ['S', 'M', 'L'];
 export const SLUG = { static: 'static-classic', rgb: 'color-changing-rgb', mapping: 'graphic-mapping', underglow: 'rgbic-underglow' };
@@ -180,7 +180,7 @@ export function kitContents(v) {
         ['12V power supply', 'Not in the kit. Use a 12V 30A supply, or the engine idling with a fused harness.', false],
         capItem(v),
       ];
-  if (v.underglow) items.push([catalog.underglow[v.size].name + ' underglow', 'Own controller unless sync is tested.']);
+  if (v.underglow) items.push([catalog.underglow[v.size].name + ' underglow', 'App-controlled RGBIC bars with their own controller.']);
   return items;
 }
 
@@ -217,7 +217,7 @@ export function renderChrome(active = '', { buybar = false } = {}) {
   const cur = (k) => (active === k ? 'aria-current="page"' : '');
   const pages = [['collection', 'Collection', `${BASE}index.html#collection`], ['build', 'Build', pageUrl('build')],
     ['pricing', 'Pricing', pageUrl('pricing')], ['install', 'Install', pageUrl('install')]];
-  const products = [['static', 'Static Classic'], ['rgb', 'Color-Changing RGB'], ['mapping', 'Graphic Mapping']];
+  const products = [['static', 'Static Classic'], ['rgb', 'Color-Changing RGB'], ['mapping', 'Graphic Mapping'], ['underglow', 'RGBIC Underglow']];
   document.body.insertAdjacentHTML('afterbegin', `
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav">
