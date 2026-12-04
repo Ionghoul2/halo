@@ -21,7 +21,7 @@ const install = `
         <div><h3>Installation</h3><p>Prep, mount, route power, set up the controller. Plan on real time for thousands of lights. We'll publish measured install times after test installs.</p>
           <p><a href="${BASE}install/index.html">See the install steps</a></p></div>
         <div><h3>Power</h3><p>Each kit gets a fused automotive power system sized to its real load. No high-current cigarette-lighter setups.</p></div>
-        <div><h3>Shipping</h3><p>Cost, delivery time and whether everything arrives in one box are set once a supplier is confirmed.</p></div>
+        <div><h3>Shipping</h3><p>Ships with tracking to the US. $12, free on orders of $70 or more. <a href="/pages/faq">Delivery times</a>.</p></div>
         <div><h3>Where to use it</h3><p>Parked displays, photos and private-property events. Check local laws before driving with exterior lights on.</p></div>
       </div>
     </div>
@@ -68,8 +68,8 @@ if (key === 'underglow') {
     <p class="hint" style="margin-top:18px">App-controlled RGBIC bars with their own controller, so colors are set separately from the body lights. Complete kits add fuse taps and 3M VHB mounting tape.</p>
   </div></section>
   <section class="section" style="padding-top:0"><div class="wrap gallery">
-    <figure>${video('aventador-underglow')}<figcaption>Rainbow and red underglow with body lighting. Reference footage.</figcaption></figure>
-    <figure>${video('classic-string-lambos')}<figcaption>Blue and pink underglow under string lights. Reference footage.</figcaption></figure>
+    <figure>${video('aventador-underglow')}<figcaption>Rainbow and red underglow with body lighting.</figcaption></figure>
+    <figure>${video('classic-string-lambos')}<figcaption>Blue and pink underglow under string lights.</figcaption></figure>
   </div></section>
   ${install}`;
   // Color preview: hue-shifts the reference photo. Simulated, labeled as such.
@@ -112,7 +112,7 @@ if (key === 'underglow') {
         ${p.status === 'concept' ? '<p class="notice">Animation options depend on the included controller and app. Contact us before ordering a custom design.</p>' : ''}
         <div class="cta-row"><a class="btn btn-glow" href="#configure">Configure</a><a class="btn btn-ghost" href="${BASE}index.html#collection">Compare all three</a></div>
       </div>
-      <div class="p-hero-media">${video(p.media)}<p class="ref-note">Reference footage. Not Car Glow hardware.</p></div>
+      <div class="p-hero-media">${video(p.media)}<p class="ref-note">Example footage.</p></div>
     </div>
   </section>
 

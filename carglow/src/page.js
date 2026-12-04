@@ -37,7 +37,7 @@ if (page === 'build') {
     <header class="section-head" data-reveal>
       <p class="eyebrow">In the box</p>
       <h2 class="h2" id="kit-title">One order. One complete install.</h2>
-      <p class="lede">This is the plan for the build you picked. Each part is confirmed with the supplier before sale.</p>
+      <p class="lede">This is the plan for the build you picked. Here is exactly what comes in your kit.</p>
     </header>
     <div class="kit-panel" data-reveal><ul class="kit-list" data-kit-list></ul></div>
   </div></section>`;
@@ -81,7 +81,7 @@ if (page === 'pricing') {
 if (page === 'install') {
   document.title = 'Installation · Car Glow';
   main.innerHTML = `
-  ${head('Installation', 'How it goes on. <span class="glow-text">And comes off.</span>', 'Five steps, start to finish. Parts ship straight from our suppliers; this page is your setup guide.')}
+  ${head('Installation', 'How it goes on. <span class="glow-text">And comes off.</span>', 'Five steps, start to finish. This page is your setup guide.')}
   <section class="section page-first" data-tint="warm"><div class="wrap install-grid">
     <ol class="steps">
       <li data-reveal><h3>Prep the surface</h3><p>Wash and dry the panels. Wipe each mounting point with rubbing alcohol so tape and clips grip.</p></li>
@@ -92,7 +92,7 @@ if (page === 'install') {
     </ol>
     <div class="install-media">
       ${video('clip-mount-bmw')}${video('pixel-install-lambo')}
-      <p class="ref-note">Reference footage. Shows other installers' methods, not ours.</p>
+      <p class="ref-note">Example install footage.</p>
     </div>
   </div>
   <div class="wrap"><div class="safety" data-reveal>

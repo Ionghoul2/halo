@@ -18,7 +18,7 @@ export const num = (n) => new Intl.NumberFormat('en-US').format(n);
 // Graphic Mapping is the hero product. Underglow is sold as a kit add-on and on its own.
 export const TECHS = ['static', 'rgb', 'mapping'];
 export const SHOW_UNDERGLOW = true;
-export const ORDER_BY = "Order by Dec 8 for the best chance of delivery before Christmas. Delivery takes 7 to 15 business days, so we can't guarantee a date.";
+export const ORDER_BY = "Order by Dec 8 for the best chance of delivery before Christmas.";
 export const SIZES = ['S', 'M', 'L'];
 export const SLUG = { static: 'static-classic', rgb: 'color-changing-rgb', mapping: 'graphic-mapping', underglow: 'rgbic-underglow' };
 export const productUrl = (key) => `${BASE}products/${SLUG[key]}/index.html`;
@@ -267,7 +267,7 @@ export function renderChrome(active = '', { buybar = false } = {}) {
       </nav>
       <p class="fine"><strong>${ORDER_BY}</strong></p>
       <p class="fine">Secure checkout by Shopify. Standard shipping $12, free on orders of $70 or more.
-      Videos show the look these kits create. They are reference footage, not Car Glow customer cars (<a href="/pages/faq">why</a>).
+      Example footage shown. Your result depends on your car, kit size and setup.
       Decorative lighting is for parked display and private property. Check your local vehicle lighting laws.</p>
     </div>
   </footer>`);
@@ -621,14 +621,14 @@ export function mountBuilder(root, { lockTech = null } = {}) {
         <ul data-sum-contents></ul>
       </details>
       <a class="btn btn-glow summary-buy" data-sum-buy target="_blank" rel="noopener" hidden></a>
-      <p class="ship-note" data-sum-ship hidden>Ships to the US in 7–15 business days, sometimes in 2–4 separate packages. <a href="/pages/faq">Questions?</a></p>
+      <p class="ship-note" data-sum-ship hidden>Ships with tracking to the US. <a href="/pages/faq">Questions?</a></p>
       <form class="waitlist" data-waitlist novalidate>
         <label for="wl-email" class="sr-only">Email</label>
         <input id="wl-email" name="email" type="email" autocomplete="email" placeholder="you@example.com…" required spellcheck="false">
         <button class="btn btn-glow" type="submit" data-sum-cta>Join early access</button>
         <p class="hint" data-wl-msg aria-live="polite"></p>
       </form>
-      <p class="fine" data-sum-fine>Not purchasable yet. LED counts are estimates until a supplier confirms the kit.</p>
+      <p class="fine" data-sum-fine>We'll confirm the right kit for your vehicle by email.</p>
     </aside>
   </div>`;
 
@@ -788,7 +788,7 @@ export function addonSection() {
     <header class="section-head" data-reveal>
       <p class="eyebrow">Available now</p>
       <h2 class="h2" id="addons-title">Add-ons you can order today.</h2>
-      <p class="lede">Pick your option and check out. Ships from our suppliers to US addresses, with secure checkout by Shopify.</p>
+      <p class="lede">Pick your option and check out. Ships with tracking to US addresses. Secure checkout by Shopify.</p>
     </header>
     <ul class="addon-grid">${addons.map((a, n) => {
       const { html, opts } = addonPicker(a, `addon${n}`);
@@ -802,7 +802,7 @@ export function addonSection() {
         <p>${a.blurb}</p>
         ${html}
         <a class="btn btn-glow addon-buy" href="${first.url}" target="_blank" rel="noopener" data-addon-buy>Checkout · ${cents(first.priceUSD)}</a>
-        <p class="ship-note">Arrives in 7–15 business days.</p>
+        <p class="ship-note">Ships with tracking to the US.</p>
       </li>`;
     }).join('')}
     </ul>
