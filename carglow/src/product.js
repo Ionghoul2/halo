@@ -51,7 +51,7 @@ if (key === 'underglow') {
         <h1 class="display">RGBIC <span class="glow-text">underglow.</span></h1>
         <span class="status s-early-access">Available now</span>
         <p class="lede">Flowing multi-color light under the car, controlled from your phone. Add it to any body kit, or buy it on its own.</p>
-        <p class="p-price">Add-on <strong>+$45</strong> Small/Medium · <strong>+$58</strong> Large · On its own from <strong>$41.99</strong></p>
+        <p class="p-price">Add-on <strong>+$45</strong> Small/Medium · <strong>+$58</strong> Large · On its own from <strong>$49.99</strong></p>
         <div class="cta-row"><button type="button" class="btn btn-glow" data-ug-toggle></button><a class="btn btn-ghost" href="${BASE}build/index.html">Build a full kit</a></div>
         <p class="hint" data-ug-now aria-live="polite"></p>
         <div class="swatches" role="group" aria-label="Preview a glow color" data-swatches></div>

@@ -169,14 +169,14 @@
       "variants": {
         "CG-EYE-LO": {
           "label": "Lights Only",
-          "priceUSD": 57.99,
+          "priceUSD": 94.99,
           "variantNumericId": "51269113151745",
           "availableForSale": true,
           "variantGid": "gid://shopify/ProductVariant/51269113151745"
         },
         "CG-EYE-CK": {
           "label": "Complete Kit (adds 12V USB adapter)",
-          "priceUSD": 62.99,
+          "priceUSD": 104.99,
           "variantNumericId": "51269113184513",
           "availableForSale": true,
           "variantGid": "gid://shopify/ProductVariant/51269113184513"
@@ -191,48 +191,49 @@
       "variants": {
         "CG-UG-S-LO": {
           "label": "Small · Lights Only",
-          "priceUSD": 41.99,
+          "priceUSD": 49.99,
           "variantNumericId": "51269113217281",
           "availableForSale": true,
           "variantGid": "gid://shopify/ProductVariant/51269113217281"
         },
         "CG-UG-S-CK": {
           "label": "Small · Complete Kit",
-          "priceUSD": 74,
+          "priceUSD": 64.99,
           "variantNumericId": "51269113250049",
           "availableForSale": true,
           "variantGid": "gid://shopify/ProductVariant/51269113250049"
         },
         "CG-UG-M-LO": {
           "label": "Medium · Lights Only",
-          "priceUSD": 41.99,
+          "priceUSD": 59.99,
           "variantNumericId": "51269113282817",
           "availableForSale": true,
           "variantGid": "gid://shopify/ProductVariant/51269113282817"
         },
         "CG-UG-M-CK": {
           "label": "Medium · Complete Kit",
-          "priceUSD": 74,
+          "priceUSD": 74.99,
           "variantNumericId": "51269113315585",
           "availableForSale": true,
           "variantGid": "gid://shopify/ProductVariant/51269113315585"
         },
         "CG-UG-L-LO": {
           "label": "Large · Lights Only",
-          "priceUSD": 47.99,
+          "priceUSD": 69.99,
           "variantNumericId": "51269113348353",
           "availableForSale": true,
           "variantGid": "gid://shopify/ProductVariant/51269113348353"
         },
         "CG-UG-L-CK": {
           "label": "Large · Complete Kit",
-          "priceUSD": 79.99,
+          "priceUSD": 84.99,
           "variantNumericId": "51269113381121",
           "availableForSale": true,
           "variantGid": "gid://shopify/ProductVariant/51269113381121"
         }
       },
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "image": "https://ae01.alicdn.com/kf/Se550af04c3a647b8b041dd49d59e8ff0f.jpg"
     },
     "interior": {
       "title": "Car Glow Interior Kit",
@@ -241,14 +242,14 @@
       "variants": {
         "CG-INT-LO": {
           "label": "Lights Only",
-          "priceUSD": 40.99,
+          "priceUSD": 84.99,
           "variantNumericId": "51269113479425",
           "availableForSale": true,
           "variantGid": "gid://shopify/ProductVariant/51269113479425"
         },
         "CG-INT-CK": {
           "label": "Complete Kit (adds fuse taps, splices, trim tools)",
-          "priceUSD": 75.99,
+          "priceUSD": 99.99,
           "variantNumericId": "51269113512193",
           "availableForSale": true,
           "variantGid": "gid://shopify/ProductVariant/51269113512193"
@@ -271,6 +272,110 @@
       },
       "status": "ACTIVE",
       "image": "https://cdn.shopify.com/s/files/1/0853/6853/7345/files/ff7f0c2c-9aa5-4ee3-8c07-cabcd1643ff4.jpg?v=1796271422&width=800"
+    },
+    "pixelSign": {
+      "title": "Car Glow Pixel Sign",
+      "blurb": "Programmable LED panel for the rear window. Type your own text, logo or animation in the app.",
+      "productGid": "gid://shopify/Product/9819236827393",
+      "variants": {
+        "CG-PXS-1632": {
+          "label": "16x32 LEDs, 7x17 cm",
+          "priceUSD": 39.99,
+          "variantNumericId": "51426072494337",
+          "availableForSale": true,
+          "variantGid": "gid://shopify/ProductVariant/51426072494337"
+        },
+        "CG-PXS-1664": {
+          "label": "16x64 LEDs, 9x37 cm",
+          "priceUSD": 54.99,
+          "variantNumericId": "51426072658177",
+          "availableForSale": true,
+          "variantGid": "gid://shopify/ProductVariant/51426072658177"
+        },
+        "CG-PXS-2064": {
+          "label": "20x64 LEDs, 10x35 cm",
+          "priceUSD": 59.99,
+          "variantNumericId": "51426072625409",
+          "availableForSale": true,
+          "variantGid": "gid://shopify/ProductVariant/51426072625409"
+        },
+        "CG-PXS-1696": {
+          "label": "16x96 LEDs, 12x60 cm",
+          "priceUSD": 74.99,
+          "variantNumericId": "51426072592641",
+          "availableForSale": true,
+          "variantGid": "gid://shopify/ProductVariant/51426072592641"
+        },
+        "CG-PXS-1664x2": {
+          "label": "2-pack: 16x64 LEDs",
+          "priceUSD": 99.99,
+          "variantNumericId": "51426072559873",
+          "availableForSale": true,
+          "variantGid": "gid://shopify/ProductVariant/51426072559873"
+        },
+        "CG-PXS-2064x2": {
+          "label": "2-pack: 20x64 LEDs",
+          "priceUSD": 109.99,
+          "variantNumericId": "51426072723713",
+          "availableForSale": true,
+          "variantGid": "gid://shopify/ProductVariant/51426072723713"
+        }
+      },
+      "status": "ACTIVE",
+      "image": "https://cdn.shopify.com/s/files/1/0853/6853/7345/files/Saee1bb0c40cf40e59a5489b23b8d7459F.webp"
+    },
+    "devilEyes": {
+      "title": "Car Glow Devil Eyes",
+      "blurb": "Full-color animated eyes display for the windshield. Parked display only.",
+      "productGid": "gid://shopify/Product/9819234205953",
+      "variants": {
+        "CG-DEV-RGB": {
+          "label": "Full-color RGB",
+          "priceUSD": 89.99,
+          "variantNumericId": "51426058502401",
+          "availableForSale": true,
+          "variantGid": "gid://shopify/ProductVariant/51426058502401"
+        }
+      },
+      "status": "ACTIVE",
+      "image": "https://cdn.shopify.com/s/files/1/0853/6853/7345/files/S13eaef729a29457eac9c3eb35b0d4094G.webp"
+    },
+    "picturePanel": {
+      "title": "Car Glow Picture Panel",
+      "blurb": "App-controlled LED curtain panel that shows pictures and animations in a side or rear window.",
+      "productGid": "gid://shopify/Product/9819199537409",
+      "variants": {
+        "CG-PIC-1-2x2": {
+          "label": "1 panel, 2x2",
+          "priceUSD": 69.99,
+          "variantNumericId": "51425869168897",
+          "availableForSale": true,
+          "variantGid": "gid://shopify/ProductVariant/51425869168897"
+        },
+        "CG-PIC-1-3x3": {
+          "label": "1 panel, 3x3",
+          "priceUSD": 79.99,
+          "variantNumericId": "51425869070593",
+          "availableForSale": true,
+          "variantGid": "gid://shopify/ProductVariant/51425869070593"
+        },
+        "CG-PIC-2-2x2": {
+          "label": "2 panels, 2x2",
+          "priceUSD": 119.99,
+          "variantNumericId": "51425869136129",
+          "availableForSale": true,
+          "variantGid": "gid://shopify/ProductVariant/51425869136129"
+        },
+        "CG-PIC-2-3x3": {
+          "label": "2 panels, 3x3",
+          "priceUSD": 139.99,
+          "variantNumericId": "51425869103361",
+          "availableForSale": true,
+          "variantGid": "gid://shopify/ProductVariant/51425869103361"
+        }
+      },
+      "status": "ACTIVE",
+      "image": "https://cdn.shopify.com/s/files/1/0853/6853/7345/files/S25ef99f6e6924b948d3c8a2607d1fb91S.webp"
     }
   }
 }

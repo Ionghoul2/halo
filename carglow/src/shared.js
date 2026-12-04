@@ -177,7 +177,10 @@ export function kitContents(v) {
     : [
         [`${n} × 1,000-pixel addressable strings`, `${num(n * 1000)} pixels total, 2 cm spacing, 12V.`],
         [`${v.controllerQty} ESP32 WLED app controllers`, 'Phone app control, built-in mic for music sync.'],
-        ['12V power supply', 'Not in the kit. Use a 12V 30A supply, or the engine idling with a fused harness.', false],
+        ['Fused 10AWG battery harness', 'SAE plug to ring terminals with inline fuse, for a clean 12V hookup.'],
+        [`${tape} rolls of painter's tape (50 m)`, 'Holds the strings to the paint.'],
+        ['5-piece trim tool kit', 'No-scratch plastic pry tools for tucking wires.'],
+        ['Power: engine idling or a power station', 'Run with the engine idling, or from a power station through a 12V 30A supply. Never through the cigarette-lighter socket.', false],
         capItem(v),
       ];
   if (v.underglow) items.push([catalog.underglow[v.size].name + ' underglow', 'App-controlled RGBIC bars with their own controller.']);
@@ -745,7 +748,7 @@ export function addonSection() {
     </header>
     <ul class="addon-grid">${addons.map((a) => `
       <li class="addon-card" data-reveal>
-        ${/Eyes/i.test(a.title) ? video('car-eyes-broll', 'addon-video') : a.image ? `<img class="addon-img" src="${a.image}" alt="${a.title}" loading="lazy" width="800" height="800">` : ''}
+        ${/Animated Eyes/i.test(a.title) ? video('car-eyes-broll', 'addon-video') : a.image ? `<img class="addon-img" src="${a.image}" alt="${a.title}" loading="lazy" width="800" height="800">` : ''}
         <h3 class="h3">${a.title}</h3>
         <p>${a.blurb}</p>
         <ul class="addon-options">${a.options.map((o) => `
