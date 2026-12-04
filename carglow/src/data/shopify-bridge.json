@@ -163,8 +163,8 @@
       "status": "ACTIVE",
       "image": "https://ae01.alicdn.com/kf/Sd15c72d6fc724b6c9a8dc07e5931167bx.jpg",
       "videos": [
-        "fiber-accord-install",
-        "fiber-purple-dash"
+        "fiber-accord-install-v2",
+        "fiber-purple-dash-v2"
       ],
       "optionNames": [
         "Package"
@@ -269,7 +269,7 @@
       "status": "ACTIVE",
       "image": "https://ae01.alicdn.com/kf/Sab3c18d2e96c469c90a9734c3b6478d0K.jpg",
       "videos": [
-        "interior-app-control"
+        "interior-app-control-v2"
       ],
       "optionNames": [
         "Package"

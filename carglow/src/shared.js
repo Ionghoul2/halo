@@ -83,9 +83,9 @@ export const MEDIA = {
   'clip-mount-bmw': { dir: 'installation', alt: 'Hands mounting a light strand with a suction clip, then a lit BMW' },
   'car-eyes-broll': { dir: 'eyes', alt: 'App-controlled LED eyes on cars and trucks: color changes, eye styles and night driving' },
   'string-install-huracan': { dir: 'installation', alt: 'Hands taping mini string lights onto a carbon-fiber supercar' },
-  'fiber-accord-install': { dir: 'interior', alt: 'Fiber light lines tucked into a Honda Accord dash and console, glowing red and blue' },
-  'fiber-purple-dash': { dir: 'interior', alt: 'Purple fiber light lines along a car dash, console and doors' },
-  'interior-app-control': { dir: 'interior', alt: 'Interior ambient lights on dash and doors, changing color from a phone app' },
+  'fiber-accord-install-v2': { dir: 'interior', alt: 'Fiber light lines tucked into a Honda Accord dash and console, glowing red and blue' },
+  'fiber-purple-dash-v2': { dir: 'interior', alt: 'Purple fiber light lines along a car dash, console and doors' },
+  'interior-app-control-v2': { dir: 'interior', alt: 'Interior ambient lights on dash and doors, changing color from a phone app' },
 };
 export const video = (id, cls = '') => {
   const m = MEDIA[id];
