@@ -160,7 +160,8 @@
           "variantGid": "gid://shopify/ProductVariant/51269113446657"
         }
       },
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "image": "https://ae01.alicdn.com/kf/Sd15c72d6fc724b6c9a8dc07e5931167bx.jpg"
     },
     "eyes": {
       "title": "Car Glow Animated Eyes",
@@ -255,7 +256,8 @@
           "variantGid": "gid://shopify/ProductVariant/51269113512193"
         }
       },
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "image": "https://ae01.alicdn.com/kf/Sab3c18d2e96c469c90a9734c3b6478d0K.jpg"
     },
     "powerAdapter": {
       "title": "Car Glow Power Station Adapter",
