@@ -83,6 +83,9 @@ export const MEDIA = {
   'clip-mount-bmw': { dir: 'installation', alt: 'Hands mounting a light strand with a suction clip, then a lit BMW' },
   'car-eyes-broll': { dir: 'eyes', alt: 'App-controlled LED eyes on cars and trucks: color changes, eye styles and night driving' },
   'string-install-huracan': { dir: 'installation', alt: 'Hands taping mini string lights onto a carbon-fiber supercar' },
+  'fiber-accord-install': { dir: 'interior', alt: 'Fiber light lines tucked into a Honda Accord dash and console, glowing red and blue' },
+  'fiber-purple-dash': { dir: 'interior', alt: 'Purple fiber light lines along a car dash, console and doors' },
+  'interior-app-control': { dir: 'interior', alt: 'Interior ambient lights on dash and doors, changing color from a phone app' },
 };
 export const video = (id, cls = '') => {
   const m = MEDIA[id];
@@ -736,6 +739,33 @@ export function mountBuilder(root, { lockTech = null } = {}) {
 }
 
 // Shown only once at least one add-on has a live Shopify variant (see shopify-bridge.json).
+// Each card: media, title, "from" price, option chips, and one Checkout button that follows the chosen option.
+const cents = (n) => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
+const attr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const mediaSrc = (id) => `${BASE}media/${MEDIA[id].dir}/${id}.mp4`;
+function addonMedia(a) {
+  const ids = a.videos || (/Animated Eyes/i.test(a.title) ? ['car-eyes-broll'] : null);
+  if (ids) {
+    const m = MEDIA[ids[0]];
+    return `<video class="addon-video" muted playsinline autoplay ${ids.length > 1 ? '' : 'loop'} preload="none" poster="${BASE}media/posters/${ids[0]}.jpg"
+      data-src="${mediaSrc(ids[0])}" data-seq="${ids.join(',')}" aria-label="${m.alt}"></video>`;
+  }
+  return a.image ? `<img class="addon-img" src="${a.image}" alt="${attr(a.title)}" loading="lazy" width="800" height="800">` : '';
+}
+function addonPicker(a, key) {
+  const opts = a.options.map((o) => ({ ...o, parts: o.label.split(' · ') }));
+  const groups = Math.max(...opts.map((o) => o.parts.length));
+  const names = a.optionNames || (groups > 1 ? ['Size', 'Package'] : ['Choose']);
+  if (opts.length < 2) return { html: opts[0] ? `<p class="addon-single">${opts[0].label}</p>` : '', opts };
+  let html = '';
+  for (let g = 0; g < groups; g++) {
+    const vals = [...new Set(opts.map((o) => o.parts[g]))];
+    html += `<fieldset class="addon-opts"><legend>${names[g] || 'Option'}</legend>${vals.map((val, i) => `
+      <label class="addon-chip"><input type="radio" name="${key}-${g}" value="${attr(val)}" ${i === 0 ? 'checked' : ''}><span>${val}</span></label>`).join('')}
+    </fieldset>`;
+  }
+  return { html, opts };
+}
 export function addonSection() {
   const addons = buyableAddons();
   if (!addons.length) return '';
@@ -744,17 +774,45 @@ export function addonSection() {
     <header class="section-head" data-reveal>
       <p class="eyebrow">Available now</p>
       <h2 class="h2" id="addons-title">Add-ons you can order today.</h2>
-      <p class="lede">Ships from our suppliers to US addresses. Secure checkout by Shopify.</p>
+      <p class="lede">Pick your option and check out. Ships from our suppliers to US addresses, with secure checkout by Shopify.</p>
     </header>
-    <ul class="addon-grid">${addons.map((a) => `
-      <li class="addon-card" data-reveal>
-        ${/Animated Eyes/i.test(a.title) ? video('car-eyes-broll', 'addon-video') : a.image ? `<img class="addon-img" src="${a.image}" alt="${a.title}" loading="lazy" width="800" height="800">` : ''}
-        <h3 class="h3">${a.title}</h3>
+    <ul class="addon-grid">${addons.map((a, n) => {
+      const { html, opts } = addonPicker(a, `addon${n}`);
+      const first = opts[0];
+      const from = Math.min(...opts.map((o) => o.priceUSD));
+      const data = opts.map((o) => ({ p: o.parts, u: o.url, $: o.priceUSD }));
+      return `
+      <li class="addon-card" data-reveal data-addon-card data-opts="${attr(JSON.stringify(data))}">
+        ${addonMedia(a)}
+        <div class="addon-head"><h3 class="h3">${a.title.replace(/^Car Glow /, '')}</h3><span class="addon-from">${opts.length > 1 ? 'from ' : ''}${cents(from)}</span></div>
         <p>${a.blurb}</p>
-        <ul class="addon-options">${a.options.map((o) => `
-          <li><span>${o.label}</span><a class="btn btn-glow" href="${o.url}" target="_blank" rel="noopener" data-addon="${o.sku}">Checkout · ${money(o.priceUSD)}</a></li>`).join('')}
-        </ul>
-      </li>`).join('')}
+        ${html}
+        <a class="btn btn-glow addon-buy" href="${first.url}" target="_blank" rel="noopener" data-addon-buy>Checkout · ${cents(first.priceUSD)}</a>
+      </li>`;
+    }).join('')}
     </ul>
   </div></section>`;
 }
+// Option chips: keep the Checkout link and price on the chosen variant.
+document.addEventListener('change', (e) => {
+  const card = e.target.closest?.('[data-addon-card]');
+  if (!card) return;
+  const picked = [...card.querySelectorAll('.addon-opts')].map((f) => f.querySelector('input:checked')?.value);
+  const opts = JSON.parse(card.dataset.opts);
+  const hit = opts.find((o) => picked.every((v, i) => o.p[i] === v)) || opts.find((o) => o.p[0] === picked[0]);
+  if (!hit) return;
+  const btn = card.querySelector('[data-addon-buy]');
+  btn.href = hit.u;
+  btn.textContent = `Checkout · ${cents(hit.$)}`;
+});
+// Cards with more than one clip play them in turn.
+document.addEventListener('ended', (e) => {
+  const v = e.target;
+  const seq = v.dataset?.seq?.split(',');
+  if (!seq || seq.length < 2) return;
+  const i = ((Number(v.dataset.i) || 0) + 1) % seq.length;
+  v.dataset.i = i;
+  v.src = mediaSrc(seq[i]);
+  v.dataset.src = v.src;
+  if (!isPaused()) v.play().catch(() => {});
+}, true);

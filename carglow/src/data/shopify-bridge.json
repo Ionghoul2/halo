@@ -142,7 +142,7 @@
   "addons": {
     "fiber": {
       "title": "Car Glow Fiber Dash Kit",
-      "blurb": "Thin app-controlled light lines around your gauges, screen and console.",
+      "blurb": "Thin app-controlled light lines tucked into the trim around your dash, console and doors.",
       "productGid": "gid://shopify/Product/15441361961264",
       "variants": {
         "CG-FIB-DL": {
@@ -153,7 +153,7 @@
           "variantGid": "gid://shopify/ProductVariant/51269113413889"
         },
         "CG-FIB-FW": {
-          "label": "Dash Lines + Footwell",
+          "label": "Dash + Footwell",
           "priceUSD": 79,
           "variantNumericId": "51269113446657",
           "availableForSale": true,
@@ -161,11 +161,18 @@
         }
       },
       "status": "ACTIVE",
-      "image": "https://ae01.alicdn.com/kf/Sd15c72d6fc724b6c9a8dc07e5931167bx.jpg"
+      "image": "https://ae01.alicdn.com/kf/Sd15c72d6fc724b6c9a8dc07e5931167bx.jpg",
+      "videos": [
+        "fiber-accord-install",
+        "fiber-purple-dash"
+      ],
+      "optionNames": [
+        "Package"
+      ]
     },
     "eyes": {
       "title": "Car Glow Animated Eyes",
-      "blurb": "Two app-controlled LED eye panels for the windshield. Parked display only.",
+      "blurb": "Two app-controlled LED eye panels for the windshield. Complete Kit adds a 12V USB adapter. Parked display only.",
       "productGid": "gid://shopify/Product/15441361994032",
       "variants": {
         "CG-EYE-LO": {
@@ -176,14 +183,17 @@
           "variantGid": "gid://shopify/ProductVariant/51269113151745"
         },
         "CG-EYE-CK": {
-          "label": "Complete Kit (adds 12V USB adapter)",
+          "label": "Complete Kit",
           "priceUSD": 104.99,
           "variantNumericId": "51269113184513",
           "availableForSale": true,
           "variantGid": "gid://shopify/ProductVariant/51269113184513"
         }
       },
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "optionNames": [
+        "Package"
+      ]
     },
     "underglow": {
       "title": "Car Glow App Underglow",
@@ -234,11 +244,11 @@
         }
       },
       "status": "ACTIVE",
-      "image": "https://ae01.alicdn.com/kf/Se550af04c3a647b8b041dd49d59e8ff0f.jpg"
+      "image": "https://ae01.alicdn.com/kf/S56039cb212dc434dbb03462f4faaad55M.jpg"
     },
     "interior": {
       "title": "Car Glow Interior Kit",
-      "blurb": "18-in-1 app lighting for door trim, footwells, door pockets and handles.",
+      "blurb": "18-in-1 app lighting for dash, doors, footwells and handles. Complete Kit adds fuse taps, splices and trim tools.",
       "productGid": "gid://shopify/Product/15441362059568",
       "variants": {
         "CG-INT-LO": {
@@ -249,7 +259,7 @@
           "variantGid": "gid://shopify/ProductVariant/51269113479425"
         },
         "CG-INT-CK": {
-          "label": "Complete Kit (adds fuse taps, splices, trim tools)",
+          "label": "Complete Kit",
           "priceUSD": 99.99,
           "variantNumericId": "51269113512193",
           "availableForSale": true,
@@ -257,7 +267,13 @@
         }
       },
       "status": "ACTIVE",
-      "image": "https://ae01.alicdn.com/kf/Sab3c18d2e96c469c90a9734c3b6478d0K.jpg"
+      "image": "https://ae01.alicdn.com/kf/Sab3c18d2e96c469c90a9734c3b6478d0K.jpg",
+      "videos": [
+        "interior-app-control"
+      ],
+      "optionNames": [
+        "Package"
+      ]
     },
     "powerAdapter": {
       "title": "Car Glow Power Station Adapter",
@@ -324,7 +340,10 @@
         }
       },
       "status": "ACTIVE",
-      "image": "https://cdn.shopify.com/s/files/1/0853/6853/7345/files/Saee1bb0c40cf40e59a5489b23b8d7459F.webp"
+      "image": "https://cdn.shopify.com/s/files/1/0853/6853/7345/files/Saee1bb0c40cf40e59a5489b23b8d7459F.webp",
+      "optionNames": [
+        "Size"
+      ]
     },
     "devilEyes": {
       "title": "Car Glow Devil Eyes",
@@ -377,7 +396,10 @@
         }
       },
       "status": "ACTIVE",
-      "image": "https://cdn.shopify.com/s/files/1/0853/6853/7345/files/S25ef99f6e6924b948d3c8a2607d1fb91S.webp"
+      "image": "https://cdn.shopify.com/s/files/1/0853/6853/7345/files/S25ef99f6e6924b948d3c8a2607d1fb91S.webp",
+      "optionNames": [
+        "Panels"
+      ]
     }
   }
 }
