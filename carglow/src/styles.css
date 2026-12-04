@@ -137,6 +137,7 @@ button { font: inherit; color: inherit; }
 }
 
 .garland { position: absolute; left: 0; top: 100%; width: 100%; height: 36px; pointer-events: none; overflow: visible; }
+@media (max-width: 700px) { .garland { height: 24px; opacity: 0.85; } }
 @keyframes twinkle { 0%, 100% { opacity: 1; } 45% { opacity: 0.35; } 60% { opacity: 0.9; } }
 .g-bulb { animation: twinkle 2.6s ease-in-out infinite; }
 .g-bulb .halo { opacity: 0.28; }
@@ -584,6 +585,8 @@ video.landscape-crop { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; bo
 .addon-chip input:checked + span { background: #f4f1fa; color: #0c0a12; border-color: #f4f1fa; }
 .addon-chip input:focus-visible + span { outline: 2px solid #7ef0c2; outline-offset: 2px; }
 .addon-single { margin: 0; font-size: .84rem; color: var(--muted, #b9b3c6); }
+.ship-note { margin: 8px 0 0; font-size: 0.78rem; color: var(--muted); text-align: center; }
+.ship-note a { color: inherit; }
 .addon-buy { margin-top: auto; width: 100%; justify-content: center; text-align: center; }
 .addon-video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;background:#000}
 .addon-img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#fff;border-radius:14px}

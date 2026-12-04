@@ -200,7 +200,7 @@ function buildGarland() {
   garlandW = W;
   const swags = Math.max(3, Math.round(W / 118));
   const span = W / swags;
-  const SAG = 13;
+  const SAG = W < 700 ? 6 : 13;
   let wire = 'M 0 2';
   let bulbs = '';
   for (let i = 0; i < swags; i++) {
@@ -214,7 +214,7 @@ function buildGarland() {
       bulbs += `<g class="g-bulb" style="animation-delay:-${((n * 0.37) % 2.6).toFixed(2)}s" fill="${c}"><circle class="halo" cx="${x.toFixed(1)}" cy="${(y + 6).toFixed(1)}" r="8"/><rect x="${(x - 1.2).toFixed(1)}" y="${y.toFixed(1)}" width="2.4" height="2.6" fill="#2a2536"/><ellipse cx="${x.toFixed(1)}" cy="${(y + 6.4).toFixed(1)}" rx="2.7" ry="4"/></g>`;
     });
   }
-  svg.setAttribute('viewBox', `0 0 ${W} 36`);
+  svg.setAttribute('viewBox', `0 0 ${W} ${W < 700 ? 24 : 36}`);
   svg.innerHTML = `<path d="${wire}" fill="none" stroke="rgba(229,220,255,0.35)" stroke-width="1"/>${bulbs}`;
 }
 
@@ -263,11 +263,11 @@ export function renderChrome(active = '', { buybar = false } = {}) {
       <a class="wordmark" href="${BASE}index.html">CAR<span class="dot" aria-hidden="true"></span>GLOW</a>
       <nav aria-label="Footer">${pages.map(([, l, h]) => `<a href="${h}">${l}</a>`).join('')}${products.map(([k, l]) => `<a href="${productUrl(k)}">${l}</a>`).join('')}</nav>
       <nav class="footer-help" aria-label="Help">
-        <a href="/pages/contact">Contact us</a><a href="/policies/shipping-policy">Shipping</a><a href="/policies/refund-policy">Returns &amp; refunds</a><a href="/policies/privacy-policy">Privacy</a><a href="/policies/terms-of-service">Terms</a>
+        <a href="/pages/faq">FAQ</a><a href="/pages/about">About us</a><a href="/pages/contact">Contact us</a><a href="/policies/shipping-policy">Shipping</a><a href="/policies/refund-policy">Returns &amp; refunds</a><a href="/policies/privacy-policy">Privacy</a><a href="/policies/terms-of-service">Terms</a>
       </nav>
       <p class="fine"><strong>${ORDER_BY}</strong></p>
       <p class="fine">Secure checkout by Shopify. Standard shipping $12, free on orders of $70 or more.
-      All footage is third-party reference footage showing the look, not Car Glow hardware.
+      Videos show the look these kits create. They are reference footage, not Car Glow customer cars (<a href="/pages/faq">why</a>).
       Decorative lighting is for parked display and private property. Check your local vehicle lighting laws.</p>
     </div>
   </footer>`);
@@ -621,6 +621,7 @@ export function mountBuilder(root, { lockTech = null } = {}) {
         <ul data-sum-contents></ul>
       </details>
       <a class="btn btn-glow summary-buy" data-sum-buy target="_blank" rel="noopener" hidden></a>
+      <p class="ship-note" data-sum-ship hidden>Ships to the US in 7–15 business days, sometimes in 2–4 separate packages. <a href="/pages/faq">Questions?</a></p>
       <form class="waitlist" data-waitlist novalidate>
         <label for="wl-email" class="sr-only">Email</label>
         <input id="wl-email" name="email" type="email" autocomplete="email" placeholder="you@example.com…" required spellcheck="false">
@@ -676,9 +677,21 @@ export function mountBuilder(root, { lockTech = null } = {}) {
     const msg = $('[data-wl-msg]');
     if (!email.checkValidity()) { msg.textContent = 'Enter a valid email address.'; email.focus(); return; }
     const v = variantFor(state.tech, state.size, state.ug);
-    write('carglow:waitlist', { email: email.value, sku: v.sku, vehicle: [state.year, state.make, state.model].filter(Boolean).join(' '), at: Date.now() });
-    msg.innerHTML = 'Thanks. To make sure we see it, please <a href="/pages/contact">send us a message</a> with your vehicle and length.';
-    location.href = '/pages/contact';
+    const vehicle = [state.year, state.make, state.model].filter(Boolean).join(' ') || 'not given';
+    const body = `Fitment check / early access request
+Vehicle: ${vehicle}
+Body: ${state.body || 'not given'}
+Length (ft): ${state.lengthFt || 'not given'}
+Kit: ${catalog.products[state.tech].name}, ${catalog.sizes[state.size]?.name || state.size}${state.ug ? ' + underglow' : ''} (${v.sku})`;
+    write('carglow:waitlist', { email: email.value, sku: v.sku, vehicle, at: Date.now() });
+    // Post to the store's own contact form so the owner gets an email. A native form submit lets Shopify show its spam check if it wants one.
+    const f = document.createElement('form');
+    f.method = 'post'; f.action = 'https://carglow.space/contact#contact_form'; f.hidden = true;
+    [['form_type', 'contact'], ['utf8', '✓'], ['contact[email]', email.value], ['contact[name]', 'Fitment request'], ['contact[body]', body]]
+      .forEach(([n, val]) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = n; i.value = val; f.appendChild(i); });
+    document.body.appendChild(f);
+    msg.textContent = 'Sending…';
+    f.submit();
   });
   loadModels();
 
@@ -733,6 +746,7 @@ export function mountBuilder(root, { lockTech = null } = {}) {
     buy.hidden = !buyUrl;
     buy.textContent = buyUrl ? `Checkout · ${money(v.ownerTargetPrice)}` : '';
     if (buyUrl) buy.href = buyUrl; else buy.removeAttribute('href');
+    $('[data-sum-ship]').hidden = !buyUrl;
     $('[data-waitlist]').hidden = Boolean(buyUrl);
     $('[data-sum-fine]').hidden = Boolean(buyUrl);
   });
@@ -788,6 +802,7 @@ export function addonSection() {
         <p>${a.blurb}</p>
         ${html}
         <a class="btn btn-glow addon-buy" href="${first.url}" target="_blank" rel="noopener" data-addon-buy>Checkout · ${cents(first.priceUSD)}</a>
+        <p class="ship-note">Arrives in 7–15 business days.</p>
       </li>`;
     }).join('')}
     </ul>
