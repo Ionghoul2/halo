@@ -50,17 +50,24 @@ Landed cost = supplier price + $1.99 freight. Selling price = landed cost ÷ 0.6
 | Medium | $59.99 / $74.99 | $32.29 | $21.55 | $23.54 | **$39.99** | 41.1% | 37.5% |
 | Large | $69.99 / $84.99 | $36.69 | $23.09 | $25.08 | **$44.99** | 44.3% | 40.7% |
 
-Complete Kit (Lights Only + fuse-tap kit + VHB tape, +$11.76 estimated parts cost):
+**Complete Kit fulfillment gap — now fixed.** The 3 Complete Kit variants' DSers mapping previously pointed only at the single underglow-strip supplier product, the same as Lights Only — no fuse-tap kit or VHB tape was actually in the Advanced Mapping, so a DSers auto-order would have shipped the same box as Lights Only despite charging more. Fixed: each Complete Kit variant's Advanced Mapping now has 3 lines (strip + fuse-tap kit + tape), read back and confirmed. Real, in-stock listings replace the two rough estimates the original cost basis used:
 
-| Size | New price (Complete Kit) | Est. landed cost | Gross margin | Margin after card fees* |
+| Part | Listing | Price | Freight | Stock |
 |---|---|---|---|---|
-| Small | **$54.99** | $32.60 | 40.7% | 37.3% |
-| Medium | **$58.99** | $35.30 | 40.2% | 36.8% |
-| Large | **$61.99** | $36.84 | 40.6% | 37.2% |
+| Add-a-fuse tap kit, "10PCS 3Types" (Mini/Low-profile Mini/Micro2) | [aliexpress.com/item/1005012650805296.html](https://www.aliexpress.com/item/1005012650805296.html) | $6.59 | $1.99 | 9,983 |
+| 3M VHB double-sided tape, 10 mm × 3 m | [aliexpress.com/item/1005008729478317.html](https://www.aliexpress.com/item/1005008729478317.html) | $4.49 | $1.99 | 73 |
 
-*Assumes a representative 2.9% + $0.30 card-processing fee; actual Shopify Payments rate may differ. Fees are not "other costs" the owner separately accounted for, so the right-hand column is the more realistic take-home margin.
+That's $15.06 in real extra parts cost (fuse-tap $8.58 landed + tape $6.48 landed), not the $11.76 estimate the original Complete Kit price was set against — each AliExpress line is a separate seller, so it ships (and is costed) as a separate $1.99-freight line rather than one combined shipment. At the current Complete Kit prices, margin is lower than planned:
 
-**Open risk on Complete Kit, not fixed in this pass:** the DSers mapping for all three Complete Kit variants still maps to the **same single underglow-strip supplier product** as Lights Only — no fuse-tap kit or VHB tape is actually in the Advanced Mapping. If fulfillment relies on DSers' auto-order, Complete Kit customers are paying ~$20 more for the same box as Lights Only unless those parts are added to `docs/sourcing/fulfillment-mapping.csv` and ordered manually per the existing process. This gap pre-dates this session; it wasn't introduced by these price changes, but the new Complete Kit prices assume it's closed. Recommend either (a) adding the fuse-tap-kit supplier product to the 3 Complete Kit Advanced Mappings, or (b) confirming manual fulfillment actually covers it.
+| Size | Complete Kit price | Real landed cost (LO cost + $15.06) | Gross margin | Margin after card fees* |
+|---|---|---|---|---|
+| Small | $54.99 | $35.90 | 34.7% | 31.3% |
+| Medium | $58.99 | $38.60 | 34.6% | 31.2% |
+| Large | $61.99 | $40.14 | 35.2% | 31.9% |
+
+*Assumes a representative 2.9% + $0.30 card-processing fee; actual Shopify Payments rate may differ.
+
+**Not done in this pass, needs the owner's yes:** repricing Complete Kit to restore the 40% target. At cost ÷ 0.60, rounded to the next .99: **$59.99 / $64.99 / $66.99** (S/M/L) — each works out to ~40% gross margin with the real costs above. This was not applied automatically, since the user approved the mapping fix, not a further price change.
 
 ### Pricing — kit "+underglow" bundle upcharges
 Old upcharges were a flat $45 (Small/Medium) / $58 (Large) added to every kit regardless of size scaling. After the new, lower standalone prices, that flat upcharge would have made bundling underglow into a kit *more expensive* than buying it separately — a fairness problem. Fixed by setting each kit's upcharge equal to the new standalone Lights-Only price for that size, so bundling is never worse than standalone:
