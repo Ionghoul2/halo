@@ -18,7 +18,7 @@ export const num = (n) => new Intl.NumberFormat('en-US').format(n);
 // Graphic Mapping is the hero product. Underglow is sold as a kit add-on and on its own.
 export const TECHS = ['static', 'rgb', 'mapping'];
 export const SHOW_UNDERGLOW = true;
-export const ORDER_BY = "Christmas: order Static Classic by Dec 16 for delivery by Dec 25 (arrives in 2–5 business days). RGB & Graphic Mapping kits ship in 1–3 weeks — order now to arrive before New Year's.";
+export const ORDER_BY = "Christmas: order Static Classic by Dec 16 for delivery by Dec 25 (arrives in 2–5 business days). RGB & Graphic Mapping kits ship in 7–15 business days — order as soon as possible for the best chance before Christmas.";
 export const SIZES = ['S', 'M', 'L'];
 export const SLUG = { static: 'static-classic', rgb: 'color-changing-rgb', mapping: 'graphic-mapping', underglow: 'rgbic-underglow' };
 export const productUrl = (key) => `${BASE}products/${SLUG[key]}/index.html`;
@@ -31,6 +31,10 @@ export function checkoutUrl(sku) {
   for (const p of Object.values(bridge.products)) if (p.variants?.[sku]) return cartLink(p.variants[sku]);
   return null;
 }
+
+// Optional, never-auto-charged accessory: lets an RGB/Mapping kit run from a power station instead of the engine.
+// Recommended (checkbox, unchecked by default) in the builder and on the native cart page; never added automatically.
+export const POWER_ADAPTER = { ...bridge.addons?.powerAdapter?.variants?.['CG-PSA-30A'], productUrl: `${BASE}products/car-glow-power-station-adapter` };
 
 // Add-ons sold on their own (fiber dash, eyes, underglow, interior). Only entries with a real Shopify variant are returned.
 export function buyableAddons() {
@@ -95,7 +99,7 @@ export const video = (id, cls = '') => {
 
 /* ---------- build state, shared across pages ---------- */
 const KEY = 'carglow:build';
-const DEFAULT = { year: '', make: '', model: '', body: '', lengthFt: '', tech: 'rgb', size: 'M', ug: false };
+const DEFAULT = { year: '', make: '', model: '', body: '', lengthFt: '', tech: 'rgb', size: 'M', ug: false, pwr: false };
 const read = (k, fallback) => {
   try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; }
 };
@@ -603,6 +607,15 @@ export function mountBuilder(root, { lockTech = null } = {}) {
           <button type="button" class="opt" data-ug="1" aria-pressed="false"><span class="opt-title">Add RGBIC underglow</span><span class="opt-sub" data-ug-sub></span></button>
         </div>
       </fieldset>
+
+      <fieldset class="step" data-pwr-fieldset hidden>
+        <legend><span class="step-n">${lockTech ? 4 : 5}</span> Optional: power source</legend>
+        <label class="opt opt-check">
+          <input type="checkbox" data-pwr>
+          <span class="opt-title">Add Power Station Adapter — ${money(POWER_ADAPTER.priceUSD)}</span>
+          <span class="opt-sub">Run this kit from a power station instead of the engine. Optional, never added automatically — you choose it here.</span>
+        </label>
+      </fieldset>
     </div>
 
     <aside class="summary" id="summary" aria-label="Your build">
@@ -672,6 +685,7 @@ export function mountBuilder(root, { lockTech = null } = {}) {
   $$('[data-tech]').forEach((b) => b.addEventListener('click', () => setState({ tech: b.dataset.tech })));
   $$('[data-size]').forEach((b) => b.addEventListener('click', () => setState({ size: b.dataset.size })));
   $$('[data-ug]').forEach((b) => b.addEventListener('click', () => setState({ ug: b.dataset.ug === '1' })));
+  $('[data-pwr]')?.addEventListener('change', (e) => setState({ pwr: e.target.checked }));
   $('[data-waitlist]').addEventListener('submit', (e) => {
     e.preventDefault();
     const email = e.target.email;
@@ -714,6 +728,13 @@ Kit: ${catalog.products[state.tech].name}, ${catalog.sizes[state.size]?.name || 
     $$('[data-body]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.body === s.body)));
     $('[data-ug-sub]').textContent = priceLabel(variantFor(s.tech, s.size, true)) === 'Sold out' ? 'Sold out for now' : `+${money(catalog.underglow[s.size].upcharge)} · ${catalog.underglow[s.size].name.replace(' RGBIC', '')}`;
 
+    const pwrAvailable = POWER_ADAPTER?.availableForSale && s.tech !== 'static';
+    const pwrFs = $('[data-pwr-fieldset]');
+    if (pwrFs) pwrFs.hidden = !pwrAvailable;
+    const pwrInput = $('[data-pwr]');
+    if (pwrInput) pwrInput.checked = pwrAvailable && s.pwr;
+    const addPwr = Boolean(pwrAvailable && s.pwr);
+
     const vehicle = [s.year, s.make, s.model].filter(Boolean).join(' ');
     const recEl = $('[data-rec]');
     if (!rec) recEl.innerHTML = '<p class="hint">Pick a body style or enter a length to get a size.</p>';
@@ -743,10 +764,12 @@ Kit: ${catalog.products[state.tech].name}, ${catalog.sizes[state.size]?.name || 
     fit.textContent = custom ? 'Your vehicle needs a fitment check before we can match a kit.' : '';
     $('[data-sum-cta]').textContent = custom ? 'Request fitment check' : v.status === 'concept' ? 'Join the concept waitlist' : 'Join early access';
     const buyUrl = custom ? null : checkoutUrl(v.sku);
+    const finalUrl = buyUrl && addPwr ? `${buyUrl},${POWER_ADAPTER.variantNumericId}:1` : buyUrl;
     const buy = $('[data-sum-buy]');
-    buy.hidden = !buyUrl;
-    buy.textContent = buyUrl ? `Checkout · ${money(v.ownerTargetPrice)}` : '';
-    if (buyUrl) buy.href = buyUrl; else buy.removeAttribute('href');
+    buy.hidden = !finalUrl;
+    const total = v.ownerTargetPrice + (addPwr ? POWER_ADAPTER.priceUSD : 0);
+    buy.textContent = finalUrl ? `Checkout · ${money(total)}${addPwr ? ' (kit + adapter)' : ''}` : '';
+    if (finalUrl) buy.href = finalUrl; else buy.removeAttribute('href');
     $('[data-sum-ship]').hidden = !buyUrl;
     $('[data-sum-ship]').innerHTML = s.tech === 'static'
       ? (s.ug ? '<strong>Lights arrive in 2–5 business days.</strong> Underglow ships separately and takes longer.' : '<strong>Arrives in 2–5 business days</strong>, with tracking.')

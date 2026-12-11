@@ -21,7 +21,7 @@
         "STATIC-S-UG": {
           "variantGid": "gid://shopify/ProductVariant/51269114003713",
           "variantNumericId": "51269114003713",
-          "plannedPriceUSD": 304,
+          "plannedPriceUSD": 293.99,
           "availableForSale": true
         },
         "STATIC-M-BASE": {
@@ -33,7 +33,7 @@
         "STATIC-M-UG": {
           "variantGid": "gid://shopify/ProductVariant/51269114069249",
           "variantNumericId": "51269114069249",
-          "plannedPriceUSD": 394,
+          "plannedPriceUSD": 388.99,
           "availableForSale": true
         },
         "STATIC-L-BASE": {
@@ -45,7 +45,7 @@
         "STATIC-L-UG": {
           "variantGid": "gid://shopify/ProductVariant/51269114134785",
           "variantNumericId": "51269114134785",
-          "plannedPriceUSD": 507,
+          "plannedPriceUSD": 493.99,
           "availableForSale": true
         }
       }
@@ -64,7 +64,7 @@
         "RGB-S-UG": {
           "variantGid": "gid://shopify/ProductVariant/51269113577729",
           "variantNumericId": "51269113577729",
-          "plannedPriceUSD": 594,
+          "plannedPriceUSD": 583.99,
           "availableForSale": true
         },
         "RGB-M-BASE": {
@@ -76,7 +76,7 @@
         "RGB-M-UG": {
           "variantGid": "gid://shopify/ProductVariant/51269113643265",
           "variantNumericId": "51269113643265",
-          "plannedPriceUSD": 854,
+          "plannedPriceUSD": 848.99,
           "availableForSale": true
         },
         "RGB-L-BASE": {
@@ -88,7 +88,7 @@
         "RGB-L-UG": {
           "variantGid": "gid://shopify/ProductVariant/51269113708801",
           "variantNumericId": "51269113708801",
-          "plannedPriceUSD": 1137,
+          "plannedPriceUSD": 1123.99,
           "availableForSale": true
         }
       }
@@ -107,7 +107,7 @@
         "MAP-S-UG": {
           "variantGid": "gid://shopify/ProductVariant/51269113807105",
           "variantNumericId": "51269113807105",
-          "plannedPriceUSD": 744,
+          "plannedPriceUSD": 733.99,
           "availableForSale": true
         },
         "MAP-M-BASE": {
@@ -119,7 +119,7 @@
         "MAP-M-UG": {
           "variantGid": "gid://shopify/ProductVariant/51269113872641",
           "variantNumericId": "51269113872641",
-          "plannedPriceUSD": 1094,
+          "plannedPriceUSD": 1088.99,
           "availableForSale": true
         },
         "MAP-L-BASE": {
@@ -131,7 +131,7 @@
         "MAP-L-UG": {
           "variantGid": "gid://shopify/ProductVariant/51269113938177",
           "variantNumericId": "51269113938177",
-          "plannedPriceUSD": 1457,
+          "plannedPriceUSD": 1443.99,
           "availableForSale": true
         }
       }
@@ -202,42 +202,42 @@
       "variants": {
         "CG-UG-S-LO": {
           "label": "Small · Lights Only",
-          "priceUSD": 49.99,
+          "priceUSD": 34.99,
           "variantNumericId": "51269113217281",
           "availableForSale": true,
           "variantGid": "gid://shopify/ProductVariant/51269113217281"
         },
         "CG-UG-S-CK": {
           "label": "Small · Complete Kit",
-          "priceUSD": 64.99,
+          "priceUSD": 54.99,
           "variantNumericId": "51269113250049",
           "availableForSale": true,
           "variantGid": "gid://shopify/ProductVariant/51269113250049"
         },
         "CG-UG-M-LO": {
           "label": "Medium · Lights Only",
-          "priceUSD": 59.99,
+          "priceUSD": 39.99,
           "variantNumericId": "51269113282817",
           "availableForSale": true,
           "variantGid": "gid://shopify/ProductVariant/51269113282817"
         },
         "CG-UG-M-CK": {
           "label": "Medium · Complete Kit",
-          "priceUSD": 74.99,
+          "priceUSD": 58.99,
           "variantNumericId": "51269113315585",
           "availableForSale": true,
           "variantGid": "gid://shopify/ProductVariant/51269113315585"
         },
         "CG-UG-L-LO": {
           "label": "Large · Lights Only",
-          "priceUSD": 69.99,
+          "priceUSD": 44.99,
           "variantNumericId": "51269113348353",
           "availableForSale": true,
           "variantGid": "gid://shopify/ProductVariant/51269113348353"
         },
         "CG-UG-L-CK": {
           "label": "Large · Complete Kit",
-          "priceUSD": 84.99,
+          "priceUSD": 61.99,
           "variantNumericId": "51269113381121",
           "availableForSale": true,
           "variantGid": "gid://shopify/ProductVariant/51269113381121"

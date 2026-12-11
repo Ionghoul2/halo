@@ -46,18 +46,18 @@
   "underglow": {
     "S": {
       "name": "Standard 4-piece RGBIC",
-      "upcharge": 45
+      "upcharge": 34.99
     },
     "M": {
       "name": "Standard 4-piece RGBIC",
-      "upcharge": 45
+      "upcharge": 39.99
     },
     "L": {
       "name": "Extended 6-piece XL RGBIC",
-      "upcharge": 58
+      "upcharge": 44.99
     },
-    "note": "App-controlled RGBIC bars with their own controller. Standard 4-piece on Small and Medium, Extended 6-piece on Large.",
-    "standalonePrice": 49.99
+    "note": "App-controlled RGBIC bars with their own controller. Standard 4-piece on Small and Medium, Extended 6-piece on Large. Upcharge matches the standalone Lights-Only price per size, so bundling is never more expensive than buying separately.",
+    "standalonePrice": 34.99
   },
   "products": {
     "static": {
@@ -182,9 +182,9 @@
       "technology": "static",
       "size": "S",
       "underglow": true,
-      "ownerTargetPrice": 304,
+      "ownerTargetPrice": 293.99,
       "verifiedSellingPrice": null,
-      "priceStatus": "Underglow kit sold out in Shopify; price is base + underglow add-on",
+      "priceStatus": "Live Shopify price (base kit + underglow upcharge, synced 2026-12-11)",
       "status": "early-access",
       "purchasable": false,
       "plannedLEDCount": 2000,
@@ -306,9 +306,9 @@
       "technology": "static",
       "size": "M",
       "underglow": true,
-      "ownerTargetPrice": 394,
+      "ownerTargetPrice": 388.99,
       "verifiedSellingPrice": null,
-      "priceStatus": "Underglow kit sold out in Shopify; price is base + underglow add-on",
+      "priceStatus": "Live Shopify price (base kit + underglow upcharge, synced 2026-12-11)",
       "status": "early-access",
       "purchasable": false,
       "plannedLEDCount": 3000,
@@ -430,9 +430,9 @@
       "technology": "static",
       "size": "L",
       "underglow": true,
-      "ownerTargetPrice": 507,
+      "ownerTargetPrice": 493.99,
       "verifiedSellingPrice": null,
-      "priceStatus": "Underglow kit sold out in Shopify; price is base + underglow add-on",
+      "priceStatus": "Live Shopify price (base kit + underglow upcharge, synced 2026-12-11)",
       "status": "early-access",
       "purchasable": false,
       "plannedLEDCount": 4000,
@@ -554,7 +554,7 @@
       "technology": "rgb",
       "size": "S",
       "underglow": true,
-      "ownerTargetPrice": 594,
+      "ownerTargetPrice": 583.99,
       "verifiedSellingPrice": null,
       "priceStatus": "Live Shopify price (full-wrap rebuild 2026-12-02)",
       "status": "early-access",
@@ -678,7 +678,7 @@
       "technology": "rgb",
       "size": "M",
       "underglow": true,
-      "ownerTargetPrice": 854,
+      "ownerTargetPrice": 848.99,
       "verifiedSellingPrice": null,
       "priceStatus": "Live Shopify price (full-wrap rebuild 2026-12-02)",
       "status": "early-access",
@@ -802,7 +802,7 @@
       "technology": "rgb",
       "size": "L",
       "underglow": true,
-      "ownerTargetPrice": 1137,
+      "ownerTargetPrice": 1123.99,
       "verifiedSellingPrice": null,
       "priceStatus": "Live Shopify price (full-wrap rebuild 2026-12-02)",
       "status": "early-access",
@@ -926,9 +926,9 @@
       "technology": "mapping",
       "size": "S",
       "underglow": true,
-      "ownerTargetPrice": 744,
+      "ownerTargetPrice": 733.99,
       "verifiedSellingPrice": null,
-      "priceStatus": "Underglow kit sold out in Shopify; price is base + underglow add-on",
+      "priceStatus": "Live Shopify price (base kit + underglow upcharge, synced 2026-12-11)",
       "status": "concept",
       "purchasable": false,
       "plannedLEDCount": 4000,
@@ -1050,9 +1050,9 @@
       "technology": "mapping",
       "size": "M",
       "underglow": true,
-      "ownerTargetPrice": 1094,
+      "ownerTargetPrice": 1088.99,
       "verifiedSellingPrice": null,
-      "priceStatus": "Underglow kit sold out in Shopify; price is base + underglow add-on",
+      "priceStatus": "Live Shopify price (base kit + underglow upcharge, synced 2026-12-11)",
       "status": "concept",
       "purchasable": false,
       "plannedLEDCount": 6000,
@@ -1174,9 +1174,9 @@
       "technology": "mapping",
       "size": "L",
       "underglow": true,
-      "ownerTargetPrice": 1457,
+      "ownerTargetPrice": 1443.99,
       "verifiedSellingPrice": null,
-      "priceStatus": "Underglow kit sold out in Shopify; price is base + underglow add-on",
+      "priceStatus": "Live Shopify price (base kit + underglow upcharge, synced 2026-12-11)",
       "status": "concept",
       "purchasable": false,
       "plannedLEDCount": 8000,
