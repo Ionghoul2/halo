@@ -18,7 +18,7 @@ export const num = (n) => new Intl.NumberFormat('en-US').format(n);
 // Graphic Mapping is the hero product. Underglow is sold as a kit add-on and on its own.
 export const TECHS = ['static', 'rgb', 'mapping'];
 export const SHOW_UNDERGLOW = true;
-export const ORDER_BY = "Christmas: order Static Classic by Dec 16 (arrives in 2–5 business days). Other kits: order by Dec 8.";
+export const ORDER_BY = "Christmas: order Static Classic by Dec 16 for delivery by Dec 25 (arrives in 2–5 business days). RGB & Graphic Mapping kits ship in 1–3 weeks — order now to arrive before New Year's.";
 export const SIZES = ['S', 'M', 'L'];
 export const SLUG = { static: 'static-classic', rgb: 'color-changing-rgb', mapping: 'graphic-mapping', underglow: 'rgbic-underglow' };
 export const productUrl = (key) => `${BASE}products/${SLUG[key]}/index.html`;
