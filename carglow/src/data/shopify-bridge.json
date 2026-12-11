@@ -209,7 +209,7 @@
         },
         "CG-UG-S-CK": {
           "label": "Small · Complete Kit",
-          "priceUSD": 54.99,
+          "priceUSD": 59.99,
           "variantNumericId": "51269113250049",
           "availableForSale": true,
           "variantGid": "gid://shopify/ProductVariant/51269113250049"
@@ -223,7 +223,7 @@
         },
         "CG-UG-M-CK": {
           "label": "Medium · Complete Kit",
-          "priceUSD": 58.99,
+          "priceUSD": 64.99,
           "variantNumericId": "51269113315585",
           "availableForSale": true,
           "variantGid": "gid://shopify/ProductVariant/51269113315585"
@@ -237,7 +237,7 @@
         },
         "CG-UG-L-CK": {
           "label": "Large · Complete Kit",
-          "priceUSD": 61.99,
+          "priceUSD": 66.99,
           "variantNumericId": "51269113381121",
           "availableForSale": true,
           "variantGid": "gid://shopify/ProductVariant/51269113381121"

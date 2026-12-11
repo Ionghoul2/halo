@@ -67,7 +67,15 @@ That's $15.06 in real extra parts cost (fuse-tap $8.58 landed + tape $6.48 lande
 
 *Assumes a representative 2.9% + $0.30 card-processing fee; actual Shopify Payments rate may differ.
 
-**Not done in this pass, needs the owner's yes:** repricing Complete Kit to restore the 40% target. At cost ÷ 0.60, rounded to the next .99: **$59.99 / $64.99 / $66.99** (S/M/L) — each works out to ~40% gross margin with the real costs above. This was not applied automatically, since the user approved the mapping fix, not a further price change.
+**Repriced, with the owner's approval.** Complete Kit is now **$59.99 / $64.99 / $66.99** (S/M/L), up from $54.99/$58.99/$61.99 — cost ÷ 0.60 rounded to the next .99, restoring ~40% gross margin against the real $15.06 parts cost:
+
+| Size | New Complete Kit price | Real landed cost | Gross margin | Margin after card fees* |
+|---|---|---|---|---|
+| Small | $59.99 | $35.90 | 40.2% | 36.8% |
+| Medium | $64.99 | $38.60 | 40.6% | 37.3% |
+| Large | $66.99 | $40.14 | 40.1% | 36.7% |
+
+Shopify prices updated, `shopify-bridge.json` resynced, rebuilt and redeployed, and verified live: `/?view=pricing` shows $59.99 for Small Complete Kit, and a real Shopify checkout session for that exact variant confirmed a $59.99 total. Did not submit payment.
 
 ### Pricing — kit "+underglow" bundle upcharges
 Old upcharges were a flat $45 (Small/Medium) / $58 (Large) added to every kit regardless of size scaling. After the new, lower standalone prices, that flat upcharge would have made bundling underglow into a kit *more expensive* than buying it separately — a fairness problem. Fixed by setting each kit's upcharge equal to the new standalone Lights-Only price for that size, so bundling is never worse than standalone:
