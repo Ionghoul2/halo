@@ -12,7 +12,7 @@ export { gsap, ScrollTrigger, catalog };
 export const BASE = document.documentElement.dataset.base || '';
 export const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const money = (n) =>
-  n == null ? 'Not set' : new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
+  n == null ? 'Not set' : new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n);
 export const num = (n) => new Intl.NumberFormat('en-US').format(n);
 
 // Graphic Mapping is the hero product. Underglow is sold as a kit add-on and on its own.
@@ -107,6 +107,8 @@ const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } ca
 export const state = { ...DEFAULT, ...read(KEY, {}) };
 if (!TECHS.includes(state.tech)) state.tech = DEFAULT.tech;
 if (!SHOW_UNDERGLOW) state.ug = false;
+// Optional accessory: never pre-checked for a returning visitor, even if a prior session left it checked.
+state.pwr = false;
 const listeners = new Set();
 export function setState(patch) {
   Object.assign(state, patch, { touched: true });
@@ -756,7 +758,7 @@ Kit: ${catalog.products[state.tech].name}, ${catalog.sizes[state.size]?.name || 
     const priceEl = $('[data-sum-price]');
     if (priceLabel(v) === 'Sold out') { shown.v = null; priceEl.textContent = 'Sold out'; }
     else if (reduceMotion || shown.v === null) { shown.v = v.ownerTargetPrice; priceEl.textContent = money(shown.v); }
-    else gsap.to(shown, { v: v.ownerTargetPrice, duration: 0.5, ease: 'power2.out', overwrite: true, onUpdate: () => { priceEl.textContent = money(Math.round(shown.v)); } });
+    else gsap.to(shown, { v: v.ownerTargetPrice, duration: 0.5, ease: 'power2.out', overwrite: true, onUpdate: () => { priceEl.textContent = money(shown.v); }, onComplete: () => { priceEl.textContent = money(v.ownerTargetPrice); } });
     $('[data-sum-contents]').innerHTML = kitContents(v).map(([a, b, inc = true]) => `<li><strong>${a}</strong><span>${b}</span><em>${inc === true ? 'Included' : inc === false ? 'Not included' : inc}</em></li>`).join('');
     const custom = rec?.size === 'CUSTOM';
     const fit = $('[data-sum-fit]');
